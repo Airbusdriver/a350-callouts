@@ -1,0 +1,2708 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A350 SOP Task sharing · Standard callout 정리 (FCOM R05)</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c0f14"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#15191f,#e6eaef);--mute:light-dark(#5d6773,#93a0ae);--line:light-dark(#dde2e8,#2a323d);--head:light-dark(#f3f5f8,#1a2029);
+--cds-text-primary:var(--ink);--cds-text-secondary:var(--mute);--cds-chart-axis:light-dark(#9aa1a9,#6b7684);--cds-chart-grid:light-dark(#e3e6ea,#2c333d);--cds-chart-reference-tint:light-dark(#eeeeec,#1c222b);--cds-chart-categorical-1:light-dark(#2b6fd6,#5b9cff)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;font-size:14px}
+main{max-width:900px;margin:auto;padding:0 16px 80px}section{padding-top:24px;border-bottom:1px solid var(--line);padding-bottom:24px}
+html{scroll-padding-top:64px}.tab{color:var(--mute);font-size:13px;margin:0}h2.tt{font-size:28px;line-height:1.2;margin:4px 0 12px}h2{font-size:21px;margin:28px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--head)}
+figure.dia{margin:16px 0}figure.dia svg{width:100%;height:auto;display:block}a{color:var(--cds-chart-categorical-1)}
+@media print{nav{display:none}section{break-before:page}}#jump{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:3}#jump button{width:48px;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0/.15)}@media print{#jump{display:none}}
+</style></head><body><nav><a href="#tab0">개요</a><a href="#tab1">비행 프로파일</a><a href="#tab2">콜 흐름 (스윔레인)</a><a href="#tab3">1. 지상 준비</a><a href="#tab4">2. 시동 ~ 이륙 전</a><a href="#tab5">3. 이륙 ~ 순항</a><a href="#tab6">4. 강하 ~ 접근</a><a href="#tab7">5. 접근 방식별</a><a href="#tab8">6. 착륙 · 복행</a><a href="#tab9">7. 착륙 후 ~ Securing</a><a href="#tab10">8. Standard Callouts</a><a href="#tab11">9. R05 변경</a></nav><main><section id="tab0"><p class="tab">개요</p><h2 class="tt">A350 SOP Task sharing · Standard callout 정리 (FCOM R05)</h2>
+<p>Dec 12, 2026 · @윤상현</p>
+<h2>읽는 법</h2>
+<p>이 문서는 KE A350 FCOM R05(KAL A350 FLEET, 2026-07-03 배포본)의 PRO-NOR-SOP 각 단계 끝에 있는 TASKSHARING 표와 PROCEDURE AND CALLOUT 표, 그리고 PRO-NOR-SCO(Standard Callouts) 챕터를 단계 순서로 옮긴 것입니다. 항목명·액션·콜아웃 문구는 FCOM 원문 영어 그대로 두었습니다.</p>
+<ul>
+<li><strong>역할 구분</strong>: TAKEOFF부터 LANDING까지는 PF/PM, 그 밖의 단계는 CAPT/F/O로 나눕니다(PRO-NOR-SOP-10 Division of Duties). 왼쪽 좌석 = CAPT, 오른쪽 좌석 = F/O 전제.</li>
+<li><strong>표 읽기</strong>: 칸에 액션이 있으면 그 사람이 하는 일, 비어 있으면 해당 없음. 두 칸 모두 있으면 BOTH.</li>
+<li><strong>콜아웃 표기</strong>: 따옴표 안이 실제로 말하는 문구, 그 앞은 시점·조건입니다.</li>
+<li><strong>R05</strong>: 26년 4월 KE 표준화소위원회 개정으로 바뀐 항목은 <strong>[R05]</strong> 로 표시했고, 9번 탭에 모았습니다.</li>
+<li>원문 위치: SOP p5957~, Callouts p6333~ (PDF 페이지).</li>
+</ul>
+<h2>탭 구성</h2>
+<table>
+<thead>
+<tr>
+<th>탭</th>
+<th>단계</th>
+<th>역할 구분</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 지상 준비</td>
+<td>Safety exterior, Preliminary cockpit prep, Cockpit prep, Before pushback/start</td>
+<td>CAPT / F/O</td>
+</tr>
+<tr>
+<td>2. 시동 ~ 이륙 전</td>
+<td>Engine start, After start(Flight control check), Taxi, Before takeoff</td>
+<td>CAPT / F/O</td>
+</tr>
+<tr>
+<td>3. 이륙 ~ 순항</td>
+<td>Takeoff·After takeoff, Climb, Cruise</td>
+<td>PF / PM</td>
+</tr>
+<tr>
+<td>4. 강하 ~ 접근</td>
+<td>Descent preparation, Descent, Approach 공통(flaps·gear)</td>
+<td>PF / PM</td>
+</tr>
+<tr>
+<td>5. 접근 방식별</td>
+<td>공통 최종접근 콜, XLS(ILS/FLS), CAT II/III, RNP AR, FPA</td>
+<td>PF / PM, CAT은 CAPT / F/O</td>
+</tr>
+<tr>
+<td>6. 착륙 · 복행</td>
+<td>Manual landing, Auto land, Landing callouts, Go-around</td>
+<td>PF / PM, Autoland은 CAPT / F/O</td>
+</tr>
+<tr>
+<td>7. 착륙 후 ~ Securing</td>
+<td>After landing, Parking, Securing the aircraft</td>
+<td>CAPT / F/O</td>
+</tr>
+<tr>
+<td>8. Standard Callouts</td>
+<td>PRO-NOR-SCO 전체(용어, SPD/ALT/HDG 콜, FMA, flight parameters, 조종 인계)</td>
+<td>PF / PM</td>
+</tr>
+<tr>
+<td>9. R05 변경</td>
+<td>R05 신·구 대비표 중 SOP·callout 관련 6건</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>이륙과 착륙의 콜아웃 지점을 그림 한 장씩으로 보려면 비행 프로파일 탭을 여세요.</p>
+<p>Takeoff·Approach·Landing·Go-around에서 PF와 PM이 콜을 주고받는 순서는 콜 흐름 (스윔레인) 탭에 있습니다.</p>
+<p>내 차례 콜을 가려두고 연습하려면 <a href="drill.html">A350 콜아웃 연습</a> 페이지를 쓰세요.</p></section><section id="tab1"><p class="tab">비행 프로파일</p><h2 class="tt">비행 프로파일 — 콜아웃 지점</h2>
+<p>이륙부터 착륙까지 어느 시점에 누가 무엇을 콜하는지 한 장씩 그렸습니다. 세부 액션과 응답은 각 단계 탭의 표를 보세요.</p>
+<h2>출발 (Takeoff ~ Transition altitude)</h2>
+<figure class="dia"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 808' role='img' aria-label='이륙: PM이 속도와 상승을 부르고, PF가 기어와 플랩을 지시합니다' font-size='12'><text data-claude-text-id='title' x='24' y='32.0' font-size='15' font-weight='600' fill='var(--cds-text-primary)'>이륙: PM이 속도와 상승을 부르고, PF가 기어와 플랩을 지시합니다</text><text data-claude-text-id='subtitle' x='24' y='52.0' font-size='11.5' fill='var(--cds-text-secondary)'>출발 프로파일 · 축척 없음 · 괄호는 말없이 하는 동작</text><g data-claude-anchor='profile'><line x1='24' x2='736' y1='230' y2='230' stroke='var(--cds-chart-grid)' stroke-width='1'/><line x1='40' x2='200' y1='230' y2='230' stroke='var(--cds-chart-axis)' stroke-width='4'/><path d='M40 230 L200 230 L260 205 L470 160 L720 70' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.5'/></g><g data-claude-anchor='dep-m1'><circle cx='48' cy='230.0' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='dep-m1' x='48' y='233.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>1</text></g><g data-claude-anchor='dep-m2'><circle cx='74' cy='230.0' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='dep-m2' x='74' y='233.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>2</text></g><g data-claude-anchor='dep-m3'><circle cx='100' cy='230.0' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='dep-m3' x='100' y='233.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>3</text></g><g data-claude-anchor='dep-m4'><circle cx='126' cy='230.0' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='dep-m4' x='126' y='233.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>4</text></g><g data-claude-anchor='dep-m5'><circle cx='152' cy='230.0' r='9' fill='var(--cds-chart-categorical-1)' fill-opacity='0.3' stroke='var(--cds-chart-categorical-1)' stroke-width='2'/><text data-claude-text-id='dep-m5' x='152' y='233.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>5</text></g><g data-claude-anchor='dep-m6'><circle cx='178' cy='230.0' r='9' fill='var(--cds-chart-categorical-1)' fill-opacity='0.3' stroke='var(--cds-chart-categorical-1)' stroke-width='2'/><text data-claude-text-id='dep-m6' x='178' y='233.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>6</text></g><g data-claude-anchor='dep-m7'><circle cx='222' cy='220.8' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='dep-m7' x='222' y='224.6' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>7</text></g><g data-claude-anchor='dep-m8'><circle cx='300' cy='196.4' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='dep-m8' x='300' y='200.2' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>8</text></g><g data-claude-anchor='dep-m9'><circle cx='370' cy='181.4' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='dep-m9' x='370' y='185.2' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>9</text></g><g data-claude-anchor='dep-m10'><circle cx='430' cy='168.6' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='dep-m10' x='430' y='172.4' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>10</text></g><g data-claude-anchor='dep-m11'><circle cx='560' cy='127.6' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='dep-m11' x='560' y='131.4' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>11</text></g><g data-claude-anchor='dep-m12'><circle cx='660' cy='91.6' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='dep-m12' x='660' y='95.4' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>12</text></g><text data-claude-text-id='dep-l-rwy' x='40' y='248.0' font-size='10.5' fill='var(--cds-text-secondary)'>활주</text><text data-claude-text-id='dep-l-10k' x='560' y='104.0' font-size='10.5' text-anchor='middle' fill='var(--cds-text-secondary)'>10,000 ft AAL</text><text data-claude-text-id='dep-l-ta' x='660' y='70.0' font-size='10.5' text-anchor='middle' fill='var(--cds-text-secondary)'>TA</text><text data-claude-text-id='dep-h-point' x='24' y='274.0' font-size='12' font-weight='600' fill='var(--cds-text-secondary)'>시점</text><text data-claude-text-id='dep-h-pf' x='232' y='274.0' font-size='12' font-weight='600' fill='var(--cds-text-secondary)'>PF</text><text data-claude-text-id='dep-h-pm' x='496' y='274.0' font-size='12' font-weight='600' fill='var(--cds-text-secondary)'>PM</text><line x1='24' x2='736' y1='284' y2='284' stroke='var(--cds-chart-axis)' stroke-width='1'/><g data-claude-anchor='dep-row1'><circle cx='34' cy='301' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n1' x='34' y='304.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>1</text><text data-claude-text-id='dep-p1-0' x='50' y='305.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>추력 25%</text><text data-claude-text-id='dep-pf1-0' x='232' y='305.0' font-size='11.5' fill='var(--cds-text-primary)'>"STABILIZED, TAKE OFF"</text><line x1='24' x2='736' y1='314' y2='314' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='dep-row2'><circle cx='34' cy='331' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n2' x='34' y='334.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>2</text><text data-claude-text-id='dep-p2-0' x='50' y='335.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>FLX/TOGA 세팅</text><text data-claude-text-id='dep-pf2-0' x='232' y='335.0' font-size='11.5' fill='var(--cds-text-primary)'>"MAN, FLEX __ (TOGA), SRS,</text><text data-claude-text-id='dep-pf2-1' x='232' y='351.0' font-size='11.5' fill='var(--cds-text-primary)'>RWY (or blank), AUTO THRUST BLUE"</text><text data-claude-text-id='dep-pm2-0' x='496' y='335.0' font-size='11.5' fill='var(--cds-text-secondary)'>(ND 위치 확인) "CHECKED"</text><line x1='24' x2='736' y1='360' y2='360' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='dep-row3'><circle cx='34' cy='377' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n3' x='34' y='380.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>3</text><text data-claude-text-id='dep-p3-0' x='50' y='381.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>80 kt 전</text><text data-claude-text-id='dep-pf3-0' x='232' y='381.0' font-size='11.5' fill='var(--cds-text-primary)'>"CHECKED"</text><text data-claude-text-id='dep-pm3-0' x='496' y='381.0' font-size='11.5' fill='var(--cds-text-primary)'>"THRUST SET"</text><line x1='24' x2='736' y1='390' y2='390' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='dep-row4'><circle cx='34' cy='407' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n4' x='34' y='410.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>4</text><text data-claude-text-id='dep-p4-0' x='50' y='411.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>100 kt</text><text data-claude-text-id='dep-pf4-0' x='232' y='411.0' font-size='11.5' fill='var(--cds-text-primary)'>"CHECKED"</text><text data-claude-text-id='dep-pm4-0' x='496' y='411.0' font-size='11.5' fill='var(--cds-text-primary)'>"ONE HUNDRED KNOTS"</text><line x1='24' x2='736' y1='420' y2='420' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='dep-row5'><rect x='24' y='422' width='712' height='26' rx='6' fill='var(--cds-chart-categorical-1)' fill-opacity='0.08'/><circle cx='34' cy='437' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n5' x='34' y='440.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>5</text><text data-claude-text-id='dep-p5-0' x='50' y='441.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>V1</text><text data-claude-text-id='dep-pm5-0' x='496' y='441.0' font-size='11.5' fill='var(--cds-text-primary)'>"V ONE" (auto callout 모니터)</text><line x1='24' x2='736' y1='450' y2='450' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='dep-row6'><rect x='24' y='452' width='712' height='42' rx='6' fill='var(--cds-chart-categorical-1)' fill-opacity='0.08'/><circle cx='34' cy='467' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n6' x='34' y='470.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>6</text><text data-claude-text-id='dep-p6-0' x='50' y='471.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>VR</text><text data-claude-text-id='dep-pf6-0' x='232' y='471.0' font-size='11.5' fill='var(--cds-text-secondary)'>(ROTATION)</text><text data-claude-text-id='dep-pm6-0' x='496' y='471.0' font-size='11.5' fill='var(--cds-text-primary)'>"ROTATE"</text><text data-claude-text-id='dep-pm6-1' x='496' y='487.0' font-size='11.5' fill='var(--cds-text-primary)'>과도한 피치 시 "PITCH"</text><line x1='24' x2='736' y1='496' y2='496' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='dep-row7'><circle cx='34' cy='513' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n7' x='34' y='516.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>7</text><text data-claude-text-id='dep-p7-0' x='50' y='517.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Positive climb</text><text data-claude-text-id='dep-pf7-0' x='232' y='517.0' font-size='11.5' fill='var(--cds-text-primary)'>"GEAR UP"</text><text data-claude-text-id='dep-pm7-0' x='496' y='517.0' font-size='11.5' fill='var(--cds-text-primary)'>"POSITIVE CLIMB"</text><text data-claude-text-id='dep-pm7-1' x='496' y='533.0' font-size='11.5' fill='var(--cds-text-secondary)'>(레버 UP 후) "GEAR UP"</text><line x1='24' x2='736' y1='542' y2='542' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='dep-row8'><circle cx='34' cy='559' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n8' x='34' y='562.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>8</text><text data-claude-text-id='dep-p8-0' x='50' y='563.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Thrust red. / Accel.</text><text data-claude-text-id='dep-pf8-0' x='232' y='563.0' font-size='11.5' fill='var(--cds-text-secondary)'>(THRUST LEVERS CL)</text><text data-claude-text-id='dep-pm8-0' x='496' y='563.0' font-size='11.5' fill='var(--cds-text-secondary)'>(PACKS ON, if applicable)</text><text data-claude-text-id='dep-pm8-1' x='496' y='579.0' font-size='11.5' fill='var(--cds-text-secondary)'>(TARGET SPEED ANNOUNCE)</text><line x1='24' x2='736' y1='588' y2='588' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='dep-row9'><circle cx='34' cy='605' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n9' x='34' y='608.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>9</text><text data-claude-text-id='dep-p9-0' x='50' y='609.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>F speed</text><text data-claude-text-id='dep-pf9-0' x='232' y='609.0' font-size='11.5' fill='var(--cds-text-primary)'>"FLAPS ONE"</text><text data-claude-text-id='dep-pm9-0' x='496' y='609.0' font-size='11.5' fill='var(--cds-text-primary)'>"SPEED CHECKED"</text><text data-claude-text-id='dep-pm9-1' x='496' y='625.0' font-size='11.5' fill='var(--cds-text-primary)'>"FLAPS ONE"</text><line x1='24' x2='736' y1='634' y2='634' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='dep-row10'><circle cx='34' cy='651' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n10' x='34' y='654.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>10</text><text data-claude-text-id='dep-p10-0' x='50' y='655.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>S speed</text><text data-claude-text-id='dep-pf10-0' x='232' y='655.0' font-size='11.5' fill='var(--cds-text-primary)'>"FLAPS ZERO"</text><text data-claude-text-id='dep-pm10-0' x='496' y='655.0' font-size='11.5' fill='var(--cds-text-primary)'>"SPEED CHECKED"</text><text data-claude-text-id='dep-pm10-1' x='496' y='671.0' font-size='11.5' fill='var(--cds-text-primary)'>"FLAPS ZERO"</text><line x1='24' x2='736' y1='680' y2='680' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='dep-row11'><circle cx='34' cy='697' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n11' x='34' y='700.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>11</text><text data-claude-text-id='dep-p11-0' x='50' y='701.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>10,000 ft AAL</text><text data-claude-text-id='dep-pm11-0' x='496' y='701.0' font-size='11.5' fill='var(--cds-text-primary)'>"ONE ZERO THOUSAND"</text><line x1='24' x2='736' y1='710' y2='710' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='dep-row12'><circle cx='34' cy='727' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='dep-n12' x='34' y='730.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>12</text><text data-claude-text-id='dep-p12-0' x='50' y='731.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Transition altitude</text><text data-claude-text-id='dep-pf12-0' x='232' y='731.0' font-size='11.5' fill='var(--cds-text-primary)'>"STANDARD RESET"</text><text data-claude-text-id='dep-pm12-0' x='496' y='731.0' font-size='11.5' fill='var(--cds-text-primary)'>"TRANSITION, ALTIMETER</text><text data-claude-text-id='dep-pm12-1' x='496' y='747.0' font-size='11.5' fill='var(--cds-text-primary)'>RESET STANDARD"</text><line x1='24' x2='736' y1='756' y2='756' stroke='var(--cds-chart-grid)'/></g><text data-claude-text-id='dep-note0' x='24' y='782.0' font-size='11.5' fill='var(--cds-text-secondary)'>TA가 10,000 ft보다 낮은 공항에서는 11과 12의 순서가 바뀝니다. 세부 액션은 3번 탭을 보세요.</text></svg></figure>
+<p>V1과 VR(강조 표시)은 PM만 부르고 PF는 대답하지 않습니다. 플랩은 PF가 지시하고, PM이 속도를 확인한 뒤 레버를 옮기고 복명합니다.</p>
+<h2>도착 (TOD ~ Taxi speed)</h2>
+<figure class="dia"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 1026' role='img' aria-label='착륙: PF가 구성을 지시하고, 1,000 ft부터는 PM 콜에 PF가 답합니다' font-size='12'><text data-claude-text-id='title' x='24' y='32.0' font-size='15' font-weight='600' fill='var(--cds-text-primary)'>착륙: PF가 구성을 지시하고, 1,000 ft부터는 PM 콜에 PF가 답합니다</text><text data-claude-text-id='subtitle' x='24' y='52.0' font-size='11.5' fill='var(--cds-text-secondary)'>도착 프로파일 · 축척 없음 · 수동 착륙 기준 · 괄호는 말없이 하는 동작</text><g data-claude-anchor='profile'><line x1='24' x2='736' y1='230' y2='230' stroke='var(--cds-chart-grid)' stroke-width='1'/><line x1='640' x2='736' y1='230' y2='230' stroke='var(--cds-chart-axis)' stroke-width='4'/><path d='M30 72 L80 72 L300 140 L340 148 L420 158 L640 230 L736 230' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.5'/></g><g data-claude-anchor='arr-m1'><circle cx='80' cy='72.0' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m1' x='80' y='75.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>1</text></g><g data-claude-anchor='arr-m2'><circle cx='190' cy='106.0' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m2' x='190' y='109.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>2</text></g><g data-claude-anchor='arr-m3'><circle cx='280' cy='133.8' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m3' x='280' y='137.6' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>3</text></g><g data-claude-anchor='arr-m4'><circle cx='330' cy='146.0' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m4' x='330' y='149.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>4</text></g><g data-claude-anchor='arr-m5'><circle cx='362' cy='150.8' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m5' x='362' y='154.6' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>5</text></g><g data-claude-anchor='arr-m6'><circle cx='392' cy='154.5' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m6' x='392' y='158.3' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>6</text></g><g data-claude-anchor='arr-m7'><circle cx='422' cy='158.7' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m7' x='422' y='162.5' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>7</text></g><g data-claude-anchor='arr-m8'><circle cx='452' cy='168.5' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m8' x='452' y='172.3' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>8</text></g><g data-claude-anchor='arr-m9'><circle cx='500' cy='184.2' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m9' x='500' y='188.0' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>9</text></g><g data-claude-anchor='arr-m10'><circle cx='540' cy='197.3' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m10' x='540' y='201.1' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>10</text></g><g data-claude-anchor='arr-m11'><circle cx='578' cy='209.7' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m11' x='578' y='213.5' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>11</text></g><g data-claude-anchor='arr-m12'><circle cx='608' cy='219.5' r='9' fill='var(--cds-chart-categorical-1)' fill-opacity='0.3' stroke='var(--cds-chart-categorical-1)' stroke-width='2'/><text data-claude-text-id='arr-m12' x='608' y='223.3' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>12</text></g><g data-claude-anchor='arr-m13'><circle cx='652' cy='230.0' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m13' x='652' y='233.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>13</text></g><g data-claude-anchor='arr-m14'><circle cx='686' cy='230.0' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m14' x='686' y='233.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>14</text></g><g data-claude-anchor='arr-m15'><circle cx='716' cy='230.0' r='9' fill='var(--cds-chart-reference-tint)' fill-opacity='1' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='arr-m15' x='716' y='233.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>15</text></g><text data-claude-text-id='arr-l-tod' x='80' y='98.0' font-size='10.5' text-anchor='middle' fill='var(--cds-text-secondary)'>TOD</text><text data-claude-text-id='arr-l-10k' x='280' y='118.0' font-size='10.5' text-anchor='end' fill='var(--cds-text-secondary)'>10,000 ft</text><text data-claude-text-id='arr-l-final' x='530' y='175.0' font-size='10.5' text-anchor='start' fill='var(--cds-text-secondary)'>Final</text><text data-claude-text-id='arr-l-rwy' x='650' y='248.0' font-size='10.5' fill='var(--cds-text-secondary)'>활주로</text><text data-claude-text-id='arr-h-point' x='24' y='274.0' font-size='12' font-weight='600' fill='var(--cds-text-secondary)'>시점</text><text data-claude-text-id='arr-h-pf' x='232' y='274.0' font-size='12' font-weight='600' fill='var(--cds-text-secondary)'>PF</text><text data-claude-text-id='arr-h-pm' x='496' y='274.0' font-size='12' font-weight='600' fill='var(--cds-text-secondary)'>PM</text><line x1='24' x2='736' y1='284' y2='284' stroke='var(--cds-chart-axis)' stroke-width='1'/><g data-claude-anchor='arr-row1'><circle cx='34' cy='301' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n1' x='34' y='304.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>1</text><text data-claude-text-id='arr-p1-0' x='50' y='305.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>TOD 무렵</text><text data-claude-text-id='arr-pf1-0' x='232' y='305.0' font-size='11.5' fill='var(--cds-text-primary)'>CAPT PA: "CABIN CREW,</text><text data-claude-text-id='arr-pf1-1' x='232' y='321.0' font-size='11.5' fill='var(--cds-text-primary)'>PREPARE FOR LANDING"</text><line x1='24' x2='736' y1='330' y2='330' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row2'><circle cx='34' cy='347' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n2' x='34' y='350.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>2</text><text data-claude-text-id='arr-p2-0' x='50' y='351.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Transition level</text><text data-claude-text-id='arr-pf2-0' x='232' y='351.0' font-size='11.5' fill='var(--cds-text-primary)'>"____ inHg/hPa RESET"</text><text data-claude-text-id='arr-pm2-0' x='496' y='351.0' font-size='11.5' fill='var(--cds-text-primary)'>"TRANSITION, ALTIMETER</text><text data-claude-text-id='arr-pm2-1' x='496' y='367.0' font-size='11.5' fill='var(--cds-text-primary)'>RESET ____ inHg/hPa"</text><line x1='24' x2='736' y1='376' y2='376' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row3'><circle cx='34' cy='393' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n3' x='34' y='396.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>3</text><text data-claude-text-id='arr-p3-0' x='50' y='397.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>약 10,000 ft</text><text data-claude-text-id='arr-pf3-0' x='232' y='397.0' font-size='11.5' fill='var(--cds-text-primary)'>"CHECKED"</text><text data-claude-text-id='arr-pf3-1' x='232' y='413.0' font-size='11.5' fill='var(--cds-text-primary)'>"LANDING SIGNAL" (객실 통보)</text><text data-claude-text-id='arr-pm3-0' x='496' y='397.0' font-size='11.5' fill='var(--cds-text-primary)'>"ONE ZERO THOUSAND"</text><line x1='24' x2='736' y1='422' y2='422' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row4'><circle cx='34' cy='439' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n4' x='34' y='442.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>4</text><text data-claude-text-id='arr-p4-0' x='50' y='443.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Approach phase</text><text data-claude-text-id='arr-pf4-0' x='232' y='443.0' font-size='11.5' fill='var(--cds-text-primary)'>"ACTIVATE APPROACH PHASE"</text><text data-claude-text-id='arr-pf4-1' x='232' y='459.0' font-size='11.5' fill='var(--cds-text-primary)'>"CONFIRMED"</text><text data-claude-text-id='arr-pm4-0' x='496' y='443.0' font-size='11.5' fill='var(--cds-text-primary)'>"CONFIRM?"</text><line x1='24' x2='736' y1='468' y2='468' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row5'><circle cx='34' cy='485' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n5' x='34' y='488.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>5</text><text data-claude-text-id='arr-p5-0' x='50' y='489.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Flaps 1</text><text data-claude-text-id='arr-pf5-0' x='232' y='489.0' font-size='11.5' fill='var(--cds-text-primary)'>"FLAPS ONE"</text><text data-claude-text-id='arr-pm5-0' x='496' y='489.0' font-size='11.5' fill='var(--cds-text-primary)'>"SPEED CHECKED"</text><text data-claude-text-id='arr-pm5-1' x='496' y='505.0' font-size='11.5' fill='var(--cds-text-primary)'>"FLAPS ONE"</text><line x1='24' x2='736' y1='514' y2='514' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row6'><circle cx='34' cy='531' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n6' x='34' y='534.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>6</text><text data-claude-text-id='arr-p6-0' x='50' y='535.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Flaps 2</text><text data-claude-text-id='arr-pf6-0' x='232' y='535.0' font-size='11.5' fill='var(--cds-text-primary)'>"FLAPS TWO"</text><text data-claude-text-id='arr-pm6-0' x='496' y='535.0' font-size='11.5' fill='var(--cds-text-primary)'>"SPEED CHECKED"</text><text data-claude-text-id='arr-pm6-1' x='496' y='551.0' font-size='11.5' fill='var(--cds-text-primary)'>"FLAPS TWO"</text><line x1='24' x2='736' y1='560' y2='560' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row7'><circle cx='34' cy='577' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n7' x='34' y='580.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>7</text><text data-claude-text-id='arr-p7-0' x='50' y='581.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Gear down</text><text data-claude-text-id='arr-pf7-0' x='232' y='581.0' font-size='11.5' fill='var(--cds-text-primary)'>"GEAR DOWN"</text><text data-claude-text-id='arr-pm7-0' x='496' y='581.0' font-size='11.5' fill='var(--cds-text-primary)'>"GEAR DOWN"</text><line x1='24' x2='736' y1='590' y2='590' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row8'><circle cx='34' cy='607' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n8' x='34' y='610.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>8</text><text data-claude-text-id='arr-p8-0' x='50' y='611.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Flaps 3 / FULL</text><text data-claude-text-id='arr-pf8-0' x='232' y='611.0' font-size='11.5' fill='var(--cds-text-primary)'>"FLAPS THREE" / "FLAPS FULL"</text><text data-claude-text-id='arr-pm8-0' x='496' y='611.0' font-size='11.5' fill='var(--cds-text-primary)'>"SPEED CHECKED"</text><text data-claude-text-id='arr-pm8-1' x='496' y='627.0' font-size='11.5' fill='var(--cds-text-primary)'>"FLAPS THREE" / "FLAPS FULL"</text><line x1='24' x2='736' y1='636' y2='636' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row9'><circle cx='34' cy='653' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n9' x='34' y='656.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>9</text><text data-claude-text-id='arr-p9-0' x='50' y='657.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>1,000 ft HAT</text><text data-claude-text-id='arr-pf9-0' x='232' y='657.0' font-size='11.5' fill='var(--cds-text-primary)'>"STABILIZED" / "VMC CORRECTING"</text><text data-claude-text-id='arr-pf9-1' x='232' y='673.0' font-size='11.5' fill='var(--cds-text-primary)'>/ "GO AROUND, FLAPS"</text><text data-claude-text-id='arr-pm9-0' x='496' y='657.0' font-size='11.5' fill='var(--cds-text-primary)'>"ONE THOUSAND"</text><text data-claude-text-id='arr-pm9-1' x='496' y='673.0' font-size='11.5' fill='var(--cds-text-primary)'>"CLEARED TO LAND" / "CONTINUE"</text><line x1='24' x2='736' y1='682' y2='682' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row10'><circle cx='34' cy='699' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n10' x='34' y='702.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>10</text><text data-claude-text-id='arr-p10-0' x='50' y='703.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>500 ft HAT</text><text data-claude-text-id='arr-pf10-0' x='232' y='703.0' font-size='11.5' fill='var(--cds-text-primary)'>"STABILIZED" / "GO AROUND, FLAPS"</text><text data-claude-text-id='arr-pm10-0' x='496' y='703.0' font-size='11.5' fill='var(--cds-text-primary)'>"FIVE HUNDRED"</text><line x1='24' x2='736' y1='712' y2='712' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row11'><circle cx='34' cy='729' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n11' x='34' y='732.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>11</text><text data-claude-text-id='arr-p11-0' x='50' y='733.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Minimum +100 ft</text><text data-claude-text-id='arr-pf11-0' x='232' y='733.0' font-size='11.5' fill='var(--cds-text-primary)'>"CHECKED"</text><text data-claude-text-id='arr-pm11-0' x='496' y='733.0' font-size='11.5' fill='var(--cds-text-primary)'>"ONE HUNDRED ABOVE"</text><line x1='24' x2='736' y1='742' y2='742' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row12'><rect x='24' y='744' width='712' height='42' rx='6' fill='var(--cds-chart-categorical-1)' fill-opacity='0.08'/><circle cx='34' cy='759' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n12' x='34' y='762.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>12</text><text data-claude-text-id='arr-p12-0' x='50' y='763.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Minimum</text><text data-claude-text-id='arr-pf12-0' x='232' y='763.0' font-size='11.5' fill='var(--cds-text-primary)'>CAPT: "LANDING"</text><text data-claude-text-id='arr-pf12-1' x='232' y='779.0' font-size='11.5' fill='var(--cds-text-primary)'>또는 "GO AROUND, FLAPS"</text><text data-claude-text-id='arr-pm12-0' x='496' y='763.0' font-size='11.5' fill='var(--cds-text-primary)'>"MINIMUM"</text><line x1='24' x2='736' y1='788' y2='788' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row13'><circle cx='34' cy='805' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n13' x='34' y='808.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>13</text><text data-claude-text-id='arr-p13-0' x='50' y='809.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Touchdown</text><text data-claude-text-id='arr-pf13-0' x='232' y='809.0' font-size='11.5' fill='var(--cds-text-secondary)'>(REV MAX or REV IDLE)</text><text data-claude-text-id='arr-pm13-0' x='496' y='809.0' font-size='11.5' fill='var(--cds-text-primary)'>"SPOILERS" / "NO SPOILERS"</text><text data-claude-text-id='arr-pm13-1' x='496' y='825.0' font-size='11.5' fill='var(--cds-text-primary)'>"REVERSE GREEN"</text><text data-claude-text-id='arr-pm13-2' x='496' y='841.0' font-size='11.5' fill='var(--cds-text-primary)'>"BTV" / "BTV CONTAM" / "BRK MED"</text><text data-claude-text-id='arr-pm13-3' x='496' y='857.0' font-size='11.5' fill='var(--cds-text-primary)'>"DECEL" / "NO DECEL"</text><line x1='24' x2='736' y1='866' y2='866' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row14'><circle cx='34' cy='883' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n14' x='34' y='886.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>14</text><text data-claude-text-id='arr-p14-0' x='50' y='887.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>80 / 60 kt</text><text data-claude-text-id='arr-pf14-0' x='232' y='887.0' font-size='11.5' fill='var(--cds-text-secondary)'>(REVERSER LEVERS IDLE)</text><text data-claude-text-id='arr-pm14-0' x='496' y='887.0' font-size='11.5' fill='var(--cds-text-primary)'>"EIGHTY KNOTS"</text><text data-claude-text-id='arr-pm14-1' x='496' y='903.0' font-size='11.5' fill='var(--cds-text-primary)'>"SIXTY KNOTS"</text><text data-claude-text-id='arr-pm14-2' x='496' y='919.0' font-size='11.5' fill='var(--cds-text-primary)'>40 kt "FORTY KNOTS" (미끄러운 활주로)</text><line x1='24' x2='736' y1='928' y2='928' stroke='var(--cds-chart-grid)'/></g><g data-claude-anchor='arr-row15'><circle cx='34' cy='945' r='8' fill='var(--cds-chart-reference-tint)' stroke='var(--cds-chart-axis)' stroke-width='1'/><text data-claude-text-id='arr-n15' x='34' y='948.8' font-size='10.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>15</text><text data-claude-text-id='arr-p15-0' x='50' y='949.0' font-size='12' font-weight='600' fill='var(--cds-text-primary)'>Taxi speed</text><text data-claude-text-id='arr-pf15-0' x='232' y='949.0' font-size='11.5' fill='var(--cds-text-primary)'>"MANUAL BRAKES"</text><text data-claude-text-id='arr-pm15-0' x='496' y='949.0' font-size='11.5' fill='var(--cds-text-primary)'>"CHECKED"</text><text data-claude-text-id='arr-pm15-1' x='496' y='965.0' font-size='11.5' fill='var(--cds-text-primary)'>PF 콜 없으면 "AUTOBRAKE OFF"</text><line x1='24' x2='736' y1='974' y2='974' stroke='var(--cds-chart-grid)'/></g><text data-claude-text-id='arr-note0' x='24' y='1000.0' font-size='11.5' fill='var(--cds-text-secondary)'>최저고도 결심 콜(12)은 PF가 누구든 CAPT가 합니다. 접근 방식별 콜(LOC/G/S alive, LAND 등)은 5번 탭을 보세요.</text></svg></figure>
+<p>1,000 ft 아래로는 PM이 먼저 부르고 PF가 답하는 순서로 바뀝니다. 최저고도(강조 표시)에서 LANDING / GO AROUND는 PF가 아니라 CAPT가 결심해 콜합니다.</p></section><section id="tab2"><p class="tab">콜 흐름 (스윔레인)</p><h2 class="tt">콜 흐름 (PF ↔ PM)</h2>
+<p>콜이 몰리는 네 구간에서 누가 먼저 말하고 누가 받는지를 화살표 순서로 그렸습니다. 실선 상자는 콜, 점선 상자는 말없이 하는 동작입니다.</p>
+<h2>Takeoff</h2>
+<figure class="dia"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 1334' role='img' aria-label='Takeoff: 속도와 상승은 PM이 부르고, 기어와 플랩은 PF가 지시합니다' font-size='12'><defs><marker id='to-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='var(--cds-chart-axis)'/></marker></defs><text data-claude-text-id='title' x='24' y='32.0' font-size='15' font-weight='600' text-anchor='start' fill='var(--cds-text-primary)'>Takeoff: 속도와 상승은 PM이 부르고, 기어와 플랩은 PF가 지시합니다</text><text data-claude-text-id='subtitle' x='24' y='52.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>PRO-NOR-SOP-130 Procedure and callout · 위에서 아래로 시간 순서</text><g data-claude-anchor='to-lane-pf'><rect x='16.0' y='64' width='344' height='1206' rx='10' fill='var(--cds-chart-reference-tint)' stroke='none'/><text data-claude-text-id='to-lane-pf' x='188' y='84' font-size='13' font-weight='600' text-anchor='middle' fill='var(--cds-text-secondary)'>PF</text></g><g data-claude-anchor='to-lane-pm'><rect x='400.0' y='64' width='344' height='1206' rx='10' fill='var(--cds-chart-reference-tint)' stroke='none'/><text data-claude-text-id='to-lane-pm' x='572' y='84' font-size='13' font-weight='600' text-anchor='middle' fill='var(--cds-text-secondary)'>PM</text></g><g data-claude-anchor='to-connectors' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'><path d='M188 148V175' marker-end='url(#to-arrow)'/><path d='M188 246V260H572V273' marker-end='url(#to-arrow)'/><path d='M572 326V353' marker-end='url(#to-arrow)'/><path d='M572 406V420H188V433' marker-end='url(#to-arrow)'/><path d='M188 470V484H572V497' marker-end='url(#to-arrow)'/><path d='M572 550V564H188V577' marker-end='url(#to-arrow)'/><path d='M188 630V644H572V657' marker-end='url(#to-arrow)'/><path d='M572 710V737' marker-end='url(#to-arrow)'/><path d='M572 790V817' marker-end='url(#to-arrow)'/><path d='M572 870V884H188V897' marker-end='url(#to-arrow)'/><path d='M188 934V948H572V961' marker-end='url(#to-arrow)'/><path d='M572 1014V1028H188V1041' marker-end='url(#to-arrow)'/><path d='M188 1094V1108H572V1121' marker-end='url(#to-arrow)'/><path d='M572 1174V1201' marker-end='url(#to-arrow)'/></g><g data-claude-anchor='to-s1'><rect x='32.0' y='96' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s1-c0' x='188' y='114.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>약 25% THR 안정</text><text data-claude-text-id='to-s1-t0' x='188' y='131.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"STABILIZED, TAKE OFF"</text></g><g data-claude-anchor='to-s2'><rect x='32.0' y='176' width='312' height='70' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s2-c0' x='188' y='194.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>FMA 낭독</text><text data-claude-text-id='to-s2-t0' x='188' y='211.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"MAN, FLEX __ (TOGA), SRS,</text><text data-claude-text-id='to-s2-t1' x='188' y='229.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>RWY (or blank), AUTO THRUST BLUE"</text></g><g data-claude-anchor='to-s3'><rect x='416.0' y='274' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s3-c0' x='572' y='292.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>ND에서 FMGS 위치(활주로 중심선) 확인</text><text data-claude-text-id='to-s3-t0' x='572' y='309.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"CHECKED"</text></g><g data-claude-anchor='to-s4'><rect x='416.0' y='354' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s4-c0' x='572' y='372.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>80 kt 전, 각 엔진 THR rating limit 도달</text><text data-claude-text-id='to-s4-t0' x='572' y='389.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"THRUST SET"</text></g><g data-claude-anchor='to-s5'><rect x='32.0' y='434' width='312' height='36' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s5-t0' x='188' y='453.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"CHECKED"</text></g><g data-claude-anchor='to-s6'><rect x='416.0' y='498' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s6-c0' x='572' y='516.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>100 kt</text><text data-claude-text-id='to-s6-t0' x='572' y='533.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"ONE HUNDRED KNOTS"</text></g><g data-claude-anchor='to-s7'><rect x='32.0' y='578' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s7-c0' x='188' y='596.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>PFD 속도 크로스체크</text><text data-claude-text-id='to-s7-t0' x='188' y='613.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"CHECKED"</text></g><g data-claude-anchor='to-s8'><rect x='416.0' y='658' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s8-c0' x='572' y='676.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>V1 (auto callout 모니터, 고장 시 직접)</text><text data-claude-text-id='to-s8-t0' x='572' y='693.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"V ONE"</text></g><g data-claude-anchor='to-s9'><rect x='416.0' y='738' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s9-c0' x='572' y='756.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>VR</text><text data-claude-text-id='to-s9-t0' x='572' y='773.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"ROTATE"</text></g><g data-claude-anchor='to-s10'><rect x='416.0' y='818' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s10-c0' x='572' y='836.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>VSI 양수, RA 증가</text><text data-claude-text-id='to-s10-t0' x='572' y='853.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"POSITIVE CLIMB"</text></g><g data-claude-anchor='to-s11'><rect x='32.0' y='898' width='312' height='36' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s11-t0' x='188' y='917.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"GEAR UP"</text></g><g data-claude-anchor='to-s12'><rect x='416.0' y='962' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s12-c0' x='572' y='980.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>레버 UP, PFD gear 표시 확인</text><text data-claude-text-id='to-s12-t0' x='572' y='997.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"GEAR UP"</text></g><g data-claude-anchor='to-s13'><rect x='32.0' y='1042' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s13-c0' x='188' y='1060.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>F speed</text><text data-claude-text-id='to-s13-t0' x='188' y='1077.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"FLAPS ONE"</text></g><g data-claude-anchor='to-s14'><rect x='416.0' y='1122' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s14-c0' x='572' y='1140.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>F speed 이상·가속 중 확인</text><text data-claude-text-id='to-s14-t0' x='572' y='1157.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"SPEED CHECKED"</text></g><g data-claude-anchor='to-s15'><rect x='416.0' y='1202' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='to-s15-c0' x='572' y='1220.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>레버 선택, flaps 표시 파란 숫자 확인</text><text data-claude-text-id='to-s15-t0' x='572' y='1237.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"FLAPS ONE"</text></g><text data-claude-text-id='to-note0' x='24' y='1294.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>S speed에서도 같은 순서입니다: PF "FLAPS ZERO" → PM "SPEED CHECKED" → PM "FLAPS ZERO".</text><text data-claude-text-id='to-note1' x='24' y='1310.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>VR에서 회전율이 과도하거나 tail strike pitch 초과가 예상되면 PM이 "PITCH"를 콜합니다.</text></svg></figure>
+<p>80 kt부터 positive climb까지는 PM이 먼저 부르고, PF는 THRUST SET과 100 kt에만 "CHECKED"로 답합니다. V1, ROTATE, POSITIVE CLIMB에는 PF 응답이 없습니다.</p>
+<h2>Approach</h2>
+<figure class="dia"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 1430' role='img' aria-label='Approach: PF가 구성을 지시하고, 1,000 ft부터는 PM이 먼저 부릅니다' font-size='12'><defs><marker id='ap-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='var(--cds-chart-axis)'/></marker></defs><text data-claude-text-id='title' x='24' y='32.0' font-size='15' font-weight='600' text-anchor='start' fill='var(--cds-text-primary)'>Approach: PF가 구성을 지시하고, 1,000 ft부터는 PM이 먼저 부릅니다</text><text data-claude-text-id='subtitle' x='24' y='52.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>PRO-NOR-SOP-180 Procedure and callout · 공통 + XLS/RNP AR/FPA 최종접근</text><g data-claude-anchor='ap-lane-pf'><rect x='16.0' y='64' width='344' height='1302' rx='10' fill='var(--cds-chart-reference-tint)' stroke='none'/><text data-claude-text-id='ap-lane-pf' x='188' y='84' font-size='13' font-weight='600' text-anchor='middle' fill='var(--cds-text-secondary)'>PF</text></g><g data-claude-anchor='ap-lane-pm'><rect x='400.0' y='64' width='344' height='1302' rx='10' fill='var(--cds-chart-reference-tint)' stroke='none'/><text data-claude-text-id='ap-lane-pm' x='572' y='84' font-size='13' font-weight='600' text-anchor='middle' fill='var(--cds-text-secondary)'>PM</text></g><g data-claude-anchor='ap-connectors' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'><path d='M188 148V162H572V175' marker-end='url(#ap-arrow)'/><path d='M572 212V226H188V239' marker-end='url(#ap-arrow)'/><path d='M188 276V303' marker-end='url(#ap-arrow)'/><path d='M188 356V370H572V383' marker-end='url(#ap-arrow)'/><path d='M572 436V463' marker-end='url(#ap-arrow)'/><path d='M572 516V530H188V543' marker-end='url(#ap-arrow)'/><path d='M188 596V610H572V623' marker-end='url(#ap-arrow)'/><path d='M572 676V703' marker-end='url(#ap-arrow)'/><path d='M572 756V770H188V783' marker-end='url(#ap-arrow)'/><path d='M188 838V852H572V865' marker-end='url(#ap-arrow)'/><path d='M572 902V929' marker-end='url(#ap-arrow)'/><path d='M572 982V996H188V1009' marker-end='url(#ap-arrow)'/><path d='M188 1046V1060H572V1073' marker-end='url(#ap-arrow)'/><path d='M572 1126V1140H188V1153' marker-end='url(#ap-arrow)'/><path d='M188 1190V1204H572V1217' marker-end='url(#ap-arrow)'/><path d='M572 1270V1284H188V1297' marker-end='url(#ap-arrow)'/></g><g data-claude-anchor='ap-s1'><rect x='32.0' y='96' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s1-c0' x='188' y='114.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>approach phase 활성화</text><text data-claude-text-id='ap-s1-t0' x='188' y='131.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"ACTIVATE APPROACH PHASE"</text></g><g data-claude-anchor='ap-s2'><rect x='416.0' y='176' width='312' height='36' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s2-t0' x='572' y='195.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"CONFIRM?"</text></g><g data-claude-anchor='ap-s3'><rect x='32.0' y='240' width='312' height='36' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s3-t0' x='188' y='259.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"CONFIRMED"</text></g><g data-claude-anchor='ap-s4'><rect x='32.0' y='304' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s4-c0' x='188' y='322.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>FLAPS 1 pseudo waypoint까지</text><text data-claude-text-id='ap-s4-t0' x='188' y='339.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"FLAPS ONE"</text></g><g data-claude-anchor='ap-s5'><rect x='416.0' y='384' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s5-c0' x='572' y='402.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>VFE next 아래·감속 중 확인</text><text data-claude-text-id='ap-s5-t0' x='572' y='419.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"SPEED CHECKED"</text></g><g data-claude-anchor='ap-s6'><rect x='416.0' y='464' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s6-c0' x='572' y='482.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>레버 1, PFD flaps 파란 숫자 확인</text><text data-claude-text-id='ap-s6-t0' x='572' y='499.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"FLAPS ONE"</text></g><g data-claude-anchor='ap-s7'><rect x='32.0' y='544' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s7-c0' x='188' y='562.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>Flaps 2 이후</text><text data-claude-text-id='ap-s7-t0' x='188' y='579.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"GEAR DOWN"</text></g><g data-claude-anchor='ap-s8'><rect x='416.0' y='624' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s8-c0' x='572' y='642.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>레버 DOWN, LDG GEAR 표시 확인</text><text data-claude-text-id='ap-s8-t0' x='572' y='659.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"GEAR DOWN"</text></g><g data-claude-anchor='ap-s9'><rect x='416.0' y='704' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s9-c0' x='572' y='722.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>1,000 ft HAT (auto callout 모니터 또는)</text><text data-claude-text-id='ap-s9-t0' x='572' y='739.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"ONE THOUSAND"</text></g><g data-claude-anchor='ap-s10'><rect x='32.0' y='784' width='312' height='54' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s10-t0' x='188' y='803.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"STABILIZED" / "VMC CORRECTING"</text><text data-claude-text-id='ap-s10-t1' x='188' y='821.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>/ "GO AROUND, FLAPS"</text></g><g data-claude-anchor='ap-s11'><rect x='416.0' y='866' width='312' height='36' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s11-t0' x='572' y='885.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"CLEARED TO LAND" / "CONTINUE"</text></g><g data-claude-anchor='ap-s12'><rect x='416.0' y='930' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s12-c0' x='572' y='948.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>500 ft HAT</text><text data-claude-text-id='ap-s12-t0' x='572' y='965.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"FIVE HUNDRED"</text></g><g data-claude-anchor='ap-s13'><rect x='32.0' y='1010' width='312' height='36' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s13-t0' x='188' y='1029.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"STABILIZED" / "GO AROUND, FLAPS"</text></g><g data-claude-anchor='ap-s14'><rect x='416.0' y='1074' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s14-c0' x='572' y='1092.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>Minimum + 100 ft</text><text data-claude-text-id='ap-s14-t0' x='572' y='1109.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"ONE HUNDRED ABOVE"</text></g><g data-claude-anchor='ap-s15'><rect x='32.0' y='1154' width='312' height='36' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s15-t0' x='188' y='1173.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"CHECKED"</text></g><g data-claude-anchor='ap-s16'><rect x='416.0' y='1218' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ap-s16-c0' x='572' y='1236.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>Minimum</text><text data-claude-text-id='ap-s16-t0' x='572' y='1253.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"MINIMUM"</text></g><g data-claude-anchor='ap-s17'><rect x='32.0' y='1298' width='312' height='52' rx='8' fill='var(--cds-chart-categorical-1)' fill-opacity='0.12' stroke='var(--cds-chart-categorical-1)' stroke-width='2'/><text data-claude-text-id='ap-s17-c0' x='188' y='1316.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>CAPT가 결심 (PF 여부와 무관)</text><text data-claude-text-id='ap-s17-t0' x='188' y='1333.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"LANDING" / "GO AROUND, FLAPS"</text></g><text data-claude-text-id='ap-note0' x='24' y='1390.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>Flaps 2, 3, FULL도 4~6과 같은 순서입니다. 1,000 ft의 세 콜(9~11)은 FCOM에서 한 행에 있어 콜 순서는 표 배치를 따랐습니다.</text><text data-claude-text-id='ap-note1' x='24' y='1406.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>접근 방식별 콜(ILS IDENTIFIED, LOC/G/S ALIVE, LAND 등)은 5번 탭에 있습니다.</text></svg></figure>
+<p>구성 변경은 PF 지시로 시작하지만, 1,000 ft부터는 PM의 고도 콜에 PF가 답합니다. 마지막 결심 콜(강조 표시)은 CAPT 몴입니다.</p>
+<h2>Landing</h2>
+<figure class="dia"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 886' role='img' aria-label='Landing: 접지 후 콜은 거의 모두 PM 몫이고, PF는 MANUAL BRAKES만 부릅니다' font-size='12'><defs><marker id='ld-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='var(--cds-chart-axis)'/></marker></defs><text data-claude-text-id='title' x='24' y='32.0' font-size='15' font-weight='600' text-anchor='start' fill='var(--cds-text-primary)'>Landing: 접지 후 콜은 거의 모두 PM 몫이고, PF는 MANUAL BRAKES만 부릅니다</text><text data-claude-text-id='subtitle' x='24' y='52.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>PRO-NOR-SOP-210 Manual landing · 점선은 말없이 하는 동작</text><g data-claude-anchor='ld-lane-pf'><rect x='16.0' y='64' width='344' height='758' rx='10' fill='var(--cds-chart-reference-tint)' stroke='none'/><text data-claude-text-id='ld-lane-pf' x='188' y='84' font-size='13' font-weight='600' text-anchor='middle' fill='var(--cds-text-secondary)'>PF</text></g><g data-claude-anchor='ld-lane-pm'><rect x='400.0' y='64' width='344' height='758' rx='10' fill='var(--cds-chart-reference-tint)' stroke='none'/><text data-claude-text-id='ld-lane-pm' x='572' y='84' font-size='13' font-weight='600' text-anchor='middle' fill='var(--cds-text-secondary)'>PM</text></g><g data-claude-anchor='ld-connectors' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'><path d='M572 148V162H188V175' marker-end='url(#ld-arrow)'/><path d='M188 228V242H572V255' marker-end='url(#ld-arrow)'/><path d='M572 326V353' marker-end='url(#ld-arrow)'/><path d='M572 406V433' marker-end='url(#ld-arrow)'/><path d='M572 486V513' marker-end='url(#ld-arrow)'/><path d='M572 566V580H188V593' marker-end='url(#ld-arrow)'/><path d='M188 646V673' marker-end='url(#ld-arrow)'/><path d='M188 726V740H572V753' marker-end='url(#ld-arrow)'/></g><g data-claude-anchor='ld-s1'><rect x='416.0' y='96' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ld-s1-c0' x='572' y='114.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>ground spoilers 전개 여부</text><text data-claude-text-id='ld-s1-t0' x='572' y='131.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"SPOILERS" / "NO SPOILERS"</text></g><g data-claude-anchor='ld-s2'><rect x='32.0' y='176' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25' stroke-dasharray='4 3'/><text data-claude-text-id='ld-s2-c0' x='188' y='194.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>접지 후</text><text data-claude-text-id='ld-s2-t0' x='188' y='211.0' font-size='12.5' text-anchor='middle' fill='var(--cds-text-secondary)'>REVERSER LEVERS REV MAX or REV IDLE</text></g><g data-claude-anchor='ld-s3'><rect x='416.0' y='256' width='312' height='70' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ld-s3-c0' x='572' y='274.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>E/WD REV green 확인</text><text data-claude-text-id='ld-s3-t0' x='572' y='291.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"REVERSE GREEN"</text><text data-claude-text-id='ld-s3-t1' x='572' y='309.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>(이상 시 "NO REVERSE (ENGINE __)")</text></g><g data-claude-anchor='ld-s4'><rect x='416.0' y='354' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ld-s4-c0' x='572' y='372.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>autobrake 사용 시 FMA 모드</text><text data-claude-text-id='ld-s4-t0' x='572' y='389.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"BTV" / "BTV CONTAM" / "BRK MED"</text></g><g data-claude-anchor='ld-s5'><rect x='416.0' y='434' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ld-s5-c0' x='572' y='452.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>PFD speed trend로 감속 확인</text><text data-claude-text-id='ld-s5-t0' x='572' y='469.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"DECEL" / "NO DECEL"</text></g><g data-claude-anchor='ld-s6'><rect x='416.0' y='514' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ld-s6-c0' x='572' y='532.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>80 kt → 60 kt</text><text data-claude-text-id='ld-s6-t0' x='572' y='549.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"EIGHTY KNOTS" → "SIXTY KNOTS"</text></g><g data-claude-anchor='ld-s7'><rect x='32.0' y='594' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25' stroke-dasharray='4 3'/><text data-claude-text-id='ld-s7-c0' x='188' y='612.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>80 kt</text><text data-claude-text-id='ld-s7-t0' x='188' y='629.0' font-size='12.5' text-anchor='middle' fill='var(--cds-text-secondary)'>REVERSER LEVERS IDLE</text></g><g data-claude-anchor='ld-s8'><rect x='32.0' y='674' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ld-s8-c0' x='188' y='692.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>20 kt 전 autobrake 해제, 페달 사용</text><text data-claude-text-id='ld-s8-t0' x='188' y='709.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"MANUAL BRAKES"</text></g><g data-claude-anchor='ld-s9'><rect x='416.0' y='754' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ld-s9-c0' x='572' y='772.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>DECEL light off 확인</text><text data-claude-text-id='ld-s9-t0' x='572' y='789.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"CHECKED"</text></g><text data-claude-text-id='ld-note0' x='24' y='846.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>미끄러운 활주로에서는 40 kt에 "FORTY KNOTS"를 추가합니다. PF의 MANUAL BRAKES 콜이 없으면 PM이 "AUTOBRAKE OFF".</text><text data-claude-text-id='ld-note1' x='24' y='862.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>Autoland에서는 40 ft "FLARE"(미engaged 시 "NO FLARE" → PF "GO AROUND, FLAPS"), 접지 "ROLL OUT"이 앞에 붙습니다.</text></svg></figure>
+<p>접지 후 PF는 리버서와 방향 제어에 집중하고, 감속 상태는 PM이 연달아 콜합니다.</p>
+<h2>Go-around</h2>
+<figure class="dia"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 952' role='img' aria-label='Go-around: PF의 GO-AROUND FLAPS 한 마디에 PM이 flap 한 단계로 답합니다' font-size='12'><defs><marker id='ga-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='var(--cds-chart-axis)'/></marker></defs><text data-claude-text-id='title' x='24' y='32.0' font-size='15' font-weight='600' text-anchor='start' fill='var(--cds-text-primary)'>Go-around: PF의 GO-AROUND FLAPS 한 마디에 PM이 flap 한 단계로 답합니다</text><text data-claude-text-id='subtitle' x='24' y='52.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>PRO-NOR-SOP-220 Procedure and callout</text><g data-claude-anchor='ga-lane-pf'><rect x='16.0' y='64' width='344' height='824' rx='10' fill='var(--cds-chart-reference-tint)' stroke='none'/><text data-claude-text-id='ga-lane-pf' x='188' y='84' font-size='13' font-weight='600' text-anchor='middle' fill='var(--cds-text-secondary)'>PF</text></g><g data-claude-anchor='ga-lane-pm'><rect x='400.0' y='64' width='344' height='824' rx='10' fill='var(--cds-chart-reference-tint)' stroke='none'/><text data-claude-text-id='ga-lane-pm' x='572' y='84' font-size='13' font-weight='600' text-anchor='middle' fill='var(--cds-text-secondary)'>PM</text></g><g data-claude-anchor='ga-connectors' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'><path d='M188 148V162H572V175' marker-end='url(#ga-arrow)'/><path d='M572 228V242H188V255' marker-end='url(#ga-arrow)'/><path d='M188 326V340H572V353' marker-end='url(#ga-arrow)'/><path d='M572 406V420H188V433' marker-end='url(#ga-arrow)'/><path d='M188 470V484H572V497' marker-end='url(#ga-arrow)'/><path d='M572 550V564H188V577' marker-end='url(#ga-arrow)'/><path d='M188 648V662H572V675' marker-end='url(#ga-arrow)'/><path d='M572 712V726H188V739' marker-end='url(#ga-arrow)'/><path d='M188 792V806H572V819' marker-end='url(#ga-arrow)'/></g><g data-claude-anchor='ga-s1'><rect x='32.0' y='96' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ga-s1-c0' x='188' y='114.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>TOGA → FLX/MCT, rotation과 동시에</text><text data-claude-text-id='ga-s1-t0' x='188' y='131.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"GO-AROUND / FLAPS"</text></g><g data-claude-anchor='ga-s2'><rect x='416.0' y='176' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ga-s2-c0' x='572' y='194.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>flap 한 단계 수납</text><text data-claude-text-id='ga-s2-t0' x='572' y='211.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"FLAPS ONE STEP"</text></g><g data-claude-anchor='ga-s3'><rect x='32.0' y='256' width='312' height='70' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ga-s3-c0' x='188' y='274.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>FMA</text><text data-claude-text-id='ga-s3-t0' x='188' y='291.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"MAN, GA SOFT / TOGA, SRS,</text><text data-claude-text-id='ga-s3-t1' x='188' y='309.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>NAV (GA TRK), A/THR BLUE"</text></g><g data-claude-anchor='ga-s4'><rect x='416.0' y='354' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ga-s4-c0' x='572' y='372.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>VSI 양수, RA 증가</text><text data-claude-text-id='ga-s4-t0' x='572' y='389.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"POSITIVE CLIMB"</text></g><g data-claude-anchor='ga-s5'><rect x='32.0' y='434' width='312' height='36' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ga-s5-t0' x='188' y='453.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"GEAR UP"</text></g><g data-claude-anchor='ga-s6'><rect x='416.0' y='498' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ga-s6-c0' x='572' y='516.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>레버 UP, 표시 확인</text><text data-claude-text-id='ga-s6-t0' x='572' y='533.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"GEAR UP"</text></g><g data-claude-anchor='ga-s7'><rect x='32.0' y='578' width='312' height='70' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ga-s7-c0' x='188' y='596.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>FMA에 LVR CLB 깜박임</text><text data-claude-text-id='ga-s7-t0' x='188' y='613.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"LEVER CLIMB, THRUST CLIMB,</text><text data-claude-text-id='ga-s7-t1' x='188' y='631.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>AUTO THRUST"</text></g><g data-claude-anchor='ga-s8'><rect x='416.0' y='676' width='312' height='36' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ga-s8-t0' x='572' y='695.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"CHECKED"</text></g><g data-claude-anchor='ga-s9'><rect x='32.0' y='740' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ga-s9-c0' x='188' y='758.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>F speed</text><text data-claude-text-id='ga-s9-t0' x='188' y='775.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"FLAPS ONE"</text></g><g data-claude-anchor='ga-s10'><rect x='416.0' y='820' width='312' height='52' rx='8' fill='none' stroke='var(--cds-chart-axis)' stroke-width='1.25'/><text data-claude-text-id='ga-s10-c0' x='572' y='838.0' font-size='11' text-anchor='middle' fill='var(--cds-text-secondary)'>F speed 이상 확인 후 레버 선택</text><text data-claude-text-id='ga-s10-t0' x='572' y='855.0' font-size='12.5' font-weight='600' text-anchor='middle' fill='var(--cds-text-primary)'>"SPEED CHECKED" → "FLAPS ONE"</text></g><text data-claude-text-id='ga-note0' x='24' y='912.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>S speed에서는 PF "FLAPS ZERO" → PM "SPEED CHECKED" → "FLAPS ZERO".</text><text data-claude-text-id='ga-note1' x='24' y='928.0' font-size='11.5' text-anchor='start' fill='var(--cds-text-secondary)'>PM 감시 콜: PITCH(20° up 초과·10° up 미만), BANK(6° 초과), SINK RATE(상승률 없음).</text></svg></figure>
+<p>PF가 "GO-AROUND / FLAPS"를 외치면 PM은 지시를 기다리지 않고 바로 flap을 한 단계 올립니다. 그 뒤는 이륙과 같은 패턴(POSITIVE CLIMB → GEAR UP)입니다.</p></section><section id="tab3"><p class="tab">1. 지상 준비</p><h2 class="tt">1. 지상 준비 (Safety exterior ~ Before pushback/start)</h2>
+<p>지상 준비는 F/O가 시스템 셋업·FMS 입력·ATC 교신을, CAPT가 Aircraft acceptance·외부점검·FMS 크로스체크를 맡는 구조입니다.</p>
+<h2>Safety exterior inspection (PRO-NOR-SOP-30)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WHEEL CHOCKS</td>
+<td>CHECK</td>
+<td></td>
+</tr>
+<tr>
+<td>L/G DOORS</td>
+<td>CHECK POSITION</td>
+<td></td>
+</tr>
+<tr>
+<td>APU AREA</td>
+<td>CHECK</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Preliminary cockpit preparation (PRO-NOR-SOP-40)</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aircraft setup</td>
+<td>ENG MASTERS 1, 2 / ENG START selector / L/G lever / BOTH WIPER selector</td>
+<td></td>
+<td>OFF / NORM / DOWN / OFF</td>
+</tr>
+<tr>
+<td>Batteries/Ext pwr</td>
+<td>ALL BAT / EXT pb-sw</td>
+<td></td>
+<td>CHECK / AUTO</td>
+</tr>
+<tr>
+<td>ELM</td>
+<td>ELM pb-sw</td>
+<td></td>
+<td>CHECK OFF</td>
+</tr>
+<tr>
+<td>ADIRS</td>
+<td>ALL IR MODE selectors</td>
+<td></td>
+<td>OFF then NAV</td>
+</tr>
+<tr>
+<td>Cockpit lights</td>
+<td>COCKPIT LIGHTS</td>
+<td>AS RQRD</td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>OIS initialization</td>
+<td>ALL EFB LAPTOPS</td>
+<td>START</td>
+<td>START</td>
+</tr>
+<tr>
+<td></td>
+<td>FLT NBR (FMS ACTIVE/INIT)</td>
+<td></td>
+<td>INSERT/CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>ACFT STATUS (FMS DATA/STATUS)</td>
+<td></td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>FROM/TO (FMS ACTIVE/INIT)</td>
+<td></td>
+<td>INSERT/CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>EFB FLT OPS STS page</td>
+<td>CHECK</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>ANF</td>
+<td>ANF DATABASE</td>
+<td></td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>Aircraft acceptance</td>
+<td>MTOW Placard (if applicable)</td>
+<td>CHECK</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>RCL ALL pb</td>
+<td>PRESS 3 s</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>DISPCH pb</td>
+<td>PRESS</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>LOGBOOK AND MEL/CDL ITEMS</td>
+<td>CHECK</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>AIRCRAFT CONFIGURATION SUMMARY</td>
+<td>CHECK</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>OEB</td>
+<td>CHECK</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>AIRCRAFT ACCEPTANCE <strong>[R05]</strong></td>
+<td>PERFORM</td>
+<td></td>
+</tr>
+<tr>
+<td>Fire test/APU start</td>
+<td>RMP 1 and 2</td>
+<td></td>
+<td>CHECK ON/SET</td>
+</tr>
+<tr>
+<td></td>
+<td>FIRE TEST</td>
+<td></td>
+<td>PERFORM</td>
+</tr>
+<tr>
+<td></td>
+<td>APU</td>
+<td></td>
+<td>START</td>
+</tr>
+<tr>
+<td></td>
+<td>(When APU AVAIL) AIR panel</td>
+<td></td>
+<td>SET</td>
+</tr>
+<tr>
+<td></td>
+<td>EXT pb</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>OIS preparation</td>
+<td>AIRFIELD DATA</td>
+<td></td>
+<td>OBTAIN</td>
+</tr>
+<tr>
+<td></td>
+<td>MEL/CDL ITEMS</td>
+<td>CHECK ACTIVATED</td>
+<td>CHECK ACTIVATED</td>
+</tr>
+<tr>
+<td></td>
+<td>NAV CHARTS CLIPBOARD</td>
+<td>PREPARE</td>
+<td>PREPARE</td>
+</tr>
+<tr>
+<td></td>
+<td>OIS PRELIM T.O PERF DATA</td>
+<td>COMPUTE → CROSSCHECK</td>
+<td>COMPUTE → CROSSCHECK</td>
+</tr>
+<tr>
+<td>Before walkaround</td>
+<td>ECAM OXY PRESS/RAIN RPLNT/HYD QTY/ENG OIL QTY</td>
+<td></td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>FLAPS</td>
+<td></td>
+<td>CHECK POSITION</td>
+</tr>
+<tr>
+<td></td>
+<td>SPEED BRAKE lever</td>
+<td></td>
+<td>CHECK RETRACTED/DISARMED</td>
+</tr>
+<tr>
+<td></td>
+<td>ACCU PRESS</td>
+<td>CHECK</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>PARK BRK handle / indication</td>
+<td>ON / CHECK DISPLAYED</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>EMER EQPT</td>
+<td></td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>GEAR PINS / FCD KEYS <strong>[R05]</strong></td>
+<td></td>
+<td>CHECK ONBOARD/STOWED</td>
+</tr>
+<tr>
+<td></td>
+<td>EXTERIOR WALKAROUND</td>
+<td>PERFORM</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>GEAR PINS는 전 기번 5개, FCD KEYS는 HL8521·8522·8597·8598·8746이 4개, 나머지 OZ 편입 기번은 2개입니다.</p>
+<h2>Cockpit preparation (PRO-NOR-SOP-60)</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overhead</td>
+<td>All white lights (except MAINTENANCE)</td>
+<td></td>
+<td>OFF</td>
+</tr>
+<tr>
+<td></td>
+<td>CAPT/CAPT &amp; PURS sw</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td></td>
+<td>RCDR GND CTL pb / ELT</td>
+<td></td>
+<td>ON / ARMED</td>
+</tr>
+<tr>
+<td></td>
+<td>CKPT EQPT POWER SUPPLY·RESET buttons (L·R)</td>
+<td></td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>EXTERIOR LIGHTS / SIGNS panel</td>
+<td></td>
+<td>SET / SET</td>
+</tr>
+<tr>
+<td></td>
+<td>PROBE &amp; WINDOW HEAT pb-sw</td>
+<td></td>
+<td>AUTO</td>
+</tr>
+<tr>
+<td></td>
+<td>AIR panel / MAINTENANCE panel</td>
+<td></td>
+<td>CHECK/SET / CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>CARGO AIR COND panel</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td></td>
+<td>CVR TEST pb</td>
+<td></td>
+<td>PRESS</td>
+</tr>
+<tr>
+<td>CTR instrument panel</td>
+<td>AIR DATA selector / FMS selector</td>
+<td></td>
+<td>AUTO / NORM</td>
+</tr>
+<tr>
+<td></td>
+<td>ISIS / ANTI SKID sw</td>
+<td></td>
+<td>CHECK / ON</td>
+</tr>
+<tr>
+<td>Pedestal</td>
+<td>RMP 1, 2, 3</td>
+<td></td>
+<td>CHECK ON/SET</td>
+</tr>
+<tr>
+<td></td>
+<td>ACCU PRESS</td>
+<td></td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>PARK BRK handle / indication</td>
+<td></td>
+<td>ON / CHECK DISPLAYED</td>
+</tr>
+<tr>
+<td></td>
+<td>L/G GRVTY EXTN sw</td>
+<td></td>
+<td>OFF</td>
+</tr>
+<tr>
+<td></td>
+<td>THRUST LEVERS / REVERSER LEVERS</td>
+<td></td>
+<td>IDLE / STOWED</td>
+</tr>
+<tr>
+<td></td>
+<td>ENG 1, 2 MASTER LEVERS / ENG START selector</td>
+<td></td>
+<td>OFF / NORM</td>
+</tr>
+<tr>
+<td></td>
+<td>CKPT DOOR sw</td>
+<td></td>
+<td>NORM</td>
+</tr>
+<tr>
+<td>MFD ATC COM</td>
+<td>MSG RECORD</td>
+<td></td>
+<td>CHECK NO STORED MSG</td>
+</tr>
+<tr>
+<td></td>
+<td>(ADS-C expected) ADS-C</td>
+<td></td>
+<td>CHECK ARMED</td>
+</tr>
+<tr>
+<td>MFD SURV</td>
+<td>XPDR</td>
+<td></td>
+<td>STBY</td>
+</tr>
+<tr>
+<td>FMS</td>
+<td>FMS / ACTIVE F-PLN / SEC F-PLN(s)</td>
+<td></td>
+<td>PREPARE / CHECK/COMPLETE / AS APPROPRIATE</td>
+</tr>
+<tr>
+<td>FMS data crosscheck</td>
+<td>FMS PREPARATION</td>
+<td>CROSSCHECK</td>
+<td></td>
+</tr>
+<tr>
+<td>Glareshield (both seated)</td>
+<td>LOUDSPEAKER knob</td>
+<td>SET</td>
+<td>SET</td>
+</tr>
+<tr>
+<td></td>
+<td>BAROMETRIC REFERENCE</td>
+<td>SET/CROSSCHECK</td>
+<td>SET/CROSSCHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>EFIS CP</td>
+<td>SET</td>
+<td>SET</td>
+</tr>
+<tr>
+<td></td>
+<td>AFS CP</td>
+<td>CHECK/SET</td>
+<td>CROSSCHECK</td>
+</tr>
+<tr>
+<td>Lateral console</td>
+<td>OXYGEN MASK / PFD-ND</td>
+<td>TEST / CHECK</td>
+<td>TEST / CHECK</td>
+</tr>
+<tr>
+<td>Fuel</td>
+<td>FOB</td>
+<td>CHECK</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>Takeoff briefing</td>
+<td>TAKEOFF BRIEFING</td>
+<td>PF: PERFORM</td>
+<td></td>
+</tr>
+<tr>
+<td>ATC clearance</td>
+<td>ATC clearance / SQUAWK</td>
+<td></td>
+<td>OBTAIN / SET</td>
+</tr>
+<tr>
+<td></td>
+<td>F-PLN (SID, TRANS)</td>
+<td>REVISE or CHECK</td>
+<td>REVISE or CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>INITIAL CLIMB SPEED AND SPEED LIMIT</td>
+<td></td>
+<td>REVISE or CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>AFS CP / FD</td>
+<td></td>
+<td>SET / CHECK ON</td>
+</tr>
+<tr>
+<td></td>
+<td>PFD/ND</td>
+<td>CHECK</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>ATC clearance</td>
+<td>CONFIRM</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Before pushback or start (PRO-NOR-SOP-70)</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before clearance</td>
+<td>FINAL LOADSHEET / FOB</td>
+<td>CHECK</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td></td>
+<td>(T/O 조건 변경 시) OIS FINAL T.O PERF DATA</td>
+<td>RECOMPUTE</td>
+<td>RECOMPUTE</td>
+</tr>
+<tr>
+<td></td>
+<td>(T/O 조건 변경 시) FMS T.O DATA</td>
+<td>CROSSCHECK</td>
+<td>REVISE</td>
+</tr>
+<tr>
+<td></td>
+<td>OIS FINAL T.O PERF DATA</td>
+<td>XCHECK WITH AVNCS</td>
+<td>XCHECK WITH AVNCS</td>
+</tr>
+<tr>
+<td></td>
+<td>SEATING POSITION</td>
+<td>ADJUST</td>
+<td>ADJUST</td>
+</tr>
+<tr>
+<td></td>
+<td>AIR CONDITIONING UNITS</td>
+<td></td>
+<td>CHECK DISCONNECTED</td>
+</tr>
+<tr>
+<td></td>
+<td>EXT pb</td>
+<td>CHECK AVAIL</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>EXT PWR DISCONNECTION</td>
+<td>REQUEST</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>PREFLIGHT C/L</td>
+<td>COMPLETE</td>
+<td>COMPLETE</td>
+</tr>
+<tr>
+<td>At clearance</td>
+<td>PUSHBACK/START CLEARANCE</td>
+<td>OBTAIN (GRD)</td>
+<td>OBTAIN (ATC)</td>
+</tr>
+<tr>
+<td></td>
+<td>BEACON sw</td>
+<td>ON</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>TAXI VIDEO</td>
+<td>AS RQRD</td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td></td>
+<td>DOORS &amp; SLIDES</td>
+<td>CHECK CLOSED/ARMED</td>
+<td>CHECK CLOSED/ARMED</td>
+</tr>
+<tr>
+<td></td>
+<td>SURV DEFAULT SETTINGS</td>
+<td>SELECT</td>
+<td>SELECT</td>
+</tr>
+<tr>
+<td></td>
+<td>THRUST LEVERS / ACCU PRESS</td>
+<td>IDLE / CHECK</td>
+<td></td>
+</tr>
+<tr>
+<td>Pushback 없음</td>
+<td>PARK BRK handle / indication</td>
+<td>ON / CHECK DISPLAYED</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>BEFORE START C/L</td>
+<td>COMPLETE</td>
+<td>COMPLETE</td>
+</tr>
+<tr>
+<td>Pushback 있음</td>
+<td>N/W STEER DISC MEMO</td>
+<td>CHECK DISPLAYED</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>BEFORE START C/L</td>
+<td>COMPLETE</td>
+<td>COMPLETE</td>
+</tr>
+<tr>
+<td></td>
+<td>PARK BRK handle</td>
+<td>OFF → (완료 후) ON, CHECK DISPLAYED</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Procedure and callout (pushback)</strong></p>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th>GROUND PERSONNEL</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>브레이크 해제 요청</td>
+<td>"RELEASE PARKING BRAKE"</td>
+<td>해제 후 PFD memo 확인 → "PARKING BRAKE RELEASED"</td>
+<td>PFD memo 확인 → "CHECKED"</td>
+</tr>
+<tr>
+<td>푸시백 완료</td>
+<td>"PUSHBACK COMPLETED, SET PARKING BRAKE"</td>
+<td>세팅 후 PFD memo 확인 → "PARKING BRAKE SET"</td>
+<td>PFD memo 확인 → "CHECKED"</td>
+</tr>
+</tbody>
+</table></section><section id="tab4"><p class="tab">2. 시동 ~ 이륙 전</p><h2 class="tt">2. Engine start ~ Before takeoff</h2>
+<p>시동은 CAPT가 셀렉터·마스터 레버를 직접 조작하고 F/O는 확인 콜아웃만 합니다. 시동 후에는 F/O가 GND SPLRS·FLAPS·트림 세팅과 T.O CONFIG 테스트를 맡습니다.</p>
+<h2>Engine start (PRO-NOR-SOP-80)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>THRUST LEVERS</td>
+<td>IDLE</td>
+<td></td>
+</tr>
+<tr>
+<td>ENG START selector</td>
+<td>IGN START</td>
+<td></td>
+</tr>
+<tr>
+<td>ENGINE 1 START</td>
+<td>ANNOUNCE</td>
+<td></td>
+</tr>
+<tr>
+<td>ENG 1 MASTER lever</td>
+<td>ON</td>
+<td></td>
+</tr>
+<tr>
+<td>ENG IDLE PARAMETERS</td>
+<td>CHECK</td>
+<td></td>
+</tr>
+<tr>
+<td>ENG 2</td>
+<td>같은 순서 반복</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시동 허가 후 ENG MODE selector를 가리키며 "ENGINE START SELECTOR" → IGN START 선택</td>
+<td>ENG START selector 확인 → "CHECKED"</td>
+</tr>
+<tr>
+<td>지상요원·F/O에게 알림 "STARTING ENGINE 1 (2)" → <strong>ENG 1(2) MASTER lever</strong> ON <strong>[R05]</strong>. ED·ENG SD의 amber cross와 메시지가 모두 사라지기 전에는 ON 금지</td>
+<td></td>
+</tr>
+<tr>
+<td>지상요원이 N1 rotation 통보 시 "ROGER"</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>After start (PRO-NOR-SOP-90)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ENG START selector</td>
+<td>NORM</td>
+<td></td>
+</tr>
+<tr>
+<td>ELM pb-sw</td>
+<td>ON</td>
+<td></td>
+</tr>
+<tr>
+<td>APU BLEED pb-sw</td>
+<td>OFF</td>
+<td></td>
+</tr>
+<tr>
+<td>ENG 1·2 ANTI ICE / WING ANTI ICE</td>
+<td>AS RQRD</td>
+<td></td>
+</tr>
+<tr>
+<td>(APU 불필요 시) APU MASTER SW</td>
+<td>OFF</td>
+<td></td>
+</tr>
+<tr>
+<td>GND SPLRS</td>
+<td></td>
+<td>ARM</td>
+</tr>
+<tr>
+<td>RUDDER TRIM</td>
+<td></td>
+<td>CHECK NEUTRAL</td>
+</tr>
+<tr>
+<td>FLAPS</td>
+<td></td>
+<td>SET</td>
+</tr>
+<tr>
+<td>PITCH TRIM</td>
+<td></td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>ECAM STATUS</td>
+<td>CHECK</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>N/W STEER DISC MEMO</td>
+<td>CHECK NOT DISPLAYED</td>
+<td></td>
+</tr>
+<tr>
+<td>THRUST SETTING</td>
+<td>CROSSCHECK</td>
+<td></td>
+</tr>
+<tr>
+<td>CLEAR TO DISCONNECT</td>
+<td>ANNOUNCE</td>
+<td></td>
+</tr>
+<tr>
+<td>FLT CTL</td>
+<td>CHECK</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>FLIGHT INSTRUMENT <strong>[R05]</strong></td>
+<td>CHECK</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>ND RANGE selector</td>
+<td>ZOOM, AS APPROPRIATE</td>
+<td>ZOOM, AS APPROPRIATE</td>
+</tr>
+<tr>
+<td>EFIS CP</td>
+<td>AS RQRD</td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>A/BRK pb</td>
+<td></td>
+<td>ARM</td>
+</tr>
+<tr>
+<td>SQUAWK</td>
+<td></td>
+<td>CONFIRM/SET</td>
+</tr>
+<tr>
+<td>T.O CONFIG pb</td>
+<td></td>
+<td>TEST</td>
+</tr>
+<tr>
+<td>T.O MEMO</td>
+<td></td>
+<td>CHECK NO BLUE</td>
+</tr>
+<tr>
+<td>AFTER START C/L</td>
+<td>COMPLETE</td>
+<td>COMPLETE</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Flight control check (택시 전, autobrake ARM 전)</strong></p>
+<table>
+<thead>
+<tr>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사이드스틱 full lateral·longitudinal을 말없이 조작. "FLIGHT CONTROL CHECK". F/O 콜이 사이드스틱 입력과 맞는지 말없이 확인</td>
+<td>F/CTL page에서 elevator·aileron full travel과 spoiler 전개·복귀 확인: Elevators "FULL UP, FULL DOWN, NEUTRAL" / Ailerons "FULL LEFT, FULL RIGHT, NEUTRAL"</td>
+</tr>
+<tr>
+<td></td>
+<td>자기 사이드스틱도 full로 조작해 모든 elevator·aileron·spoiler를 말없이 확인</td>
+</tr>
+<tr>
+<td>N/W steering bypass pin 제거와 주변 인원·장비 없음 확인(가능하면 카메라)</td>
+<td></td>
+</tr>
+<tr>
+<td>tiller의 PEDAL DISC pb를 누른 채 rudder full left·full right·neutral을 말없이 조작</td>
+<td>Rudder "FULL LEFT, FULL RIGHT, NEUTRAL" (발을 페달에 올려 움직임을 따라감)</td>
+</tr>
+</tbody>
+</table>
+<h2>Taxi (PRO-NOR-SOP-100)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TAXI CLEARANCE</td>
+<td>CONFIRM</td>
+<td>OBTAIN</td>
+</tr>
+<tr>
+<td>TAXI ROUTE AWARENESS</td>
+<td>PERFORM</td>
+<td>PERFORM</td>
+</tr>
+<tr>
+<td>EXTERIOR LIGHTS</td>
+<td>SET</td>
+<td></td>
+</tr>
+<tr>
+<td>자기 쪽 clear 확인</td>
+<td>Verify</td>
+<td></td>
+</tr>
+<tr>
+<td>PARK BRK handle</td>
+<td>OFF</td>
+<td></td>
+</tr>
+<tr>
+<td>(활주로 횡단 시) STROBE sw</td>
+<td></td>
+<td>ON</td>
+</tr>
+<tr>
+<td>BRAKE FAN pb</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>BRAKES</td>
+<td>CHECK</td>
+<td></td>
+</tr>
+<tr>
+<td>TAKEOFF SIGNAL</td>
+<td></td>
+<td>PERFORM</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>택시 준비되면 "REQUEST TAXI". Taxi clearance awareness 수행, Taxi route 브리핑</td>
+<td>Taxi clearance 수신, 현재 위치(Present position) 브리핑</td>
+</tr>
+<tr>
+<td>예상 이륙 약 3분 전 "TAKEOFF SIGNAL"</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Before takeoff (PRO-NOR-SOP-110)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(팬 ON·모든 브레이크 150°C 미만) BRAKE FAN pb</td>
+<td></td>
+<td>OFF</td>
+</tr>
+<tr>
+<td>LINE-UP CLEARANCE</td>
+<td></td>
+<td>OBTAIN</td>
+</tr>
+<tr>
+<td>TAKEOFF RUNWAY</td>
+<td>CONFIRM</td>
+<td>CONFIRM</td>
+</tr>
+<tr>
+<td>APPROACH PATH</td>
+<td>CLEAR OF TRAFFIC</td>
+<td>CLEAR OF TRAFFIC</td>
+</tr>
+<tr>
+<td>EXTERIOR LIGHTS</td>
+<td></td>
+<td>SET</td>
+</tr>
+<tr>
+<td>PACK 1 and 2</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>EFIS CP</td>
+<td>SET</td>
+<td>SET</td>
+</tr>
+<tr>
+<td>SLIDING TABLE</td>
+<td>STOW</td>
+<td>STOW</td>
+</tr>
+<tr>
+<td>BEFORE TAKEOFF C/L</td>
+<td>COMPLETE</td>
+<td>COMPLETE</td>
+</tr>
+</tbody>
+</table>
+<p>출발 활주로 RUNWAY HOLDING POSITION MARKING을 넘기 전 각자 자기 쪽 clear를 확인하고 "FINAL CLEAR"(short final에 traffic 없음), "RUNWAY CLEAR"를 콜합니다.</p></section><section id="tab5"><p class="tab">3. 이륙 ~ 순항</p><h2 class="tt">3. Takeoff ~ Cruise</h2>
+<p>이륙부터 PF/PM 구분이 적용됩니다. PF는 추력·로테이션·구성 지시를, PM은 속도 콜과 레버 조작을 맡습니다. 단, takeoff clearance·외부등은 CAPT/F/O 기준으로 F/O 담당입니다.</p>
+<h2>Takeoff · After takeoff (PRO-NOR-SOP-120/130)</h2>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이륙 전</td>
+<td>TAKEOFF REMINDER (HAA) PERFORM, TYPE OF T/O (rolling 제외) ANNOUNCE</td>
+<td>TAKEOFF REMINDER (HAA) VERIFY</td>
+</tr>
+<tr>
+<td>이륙 전 (CAPT/F/O)</td>
+<td>A/C HDG, RWY HDG, RWY DESIGNATOR CHECK (BOTH)</td>
+<td>F/O: TAKEOFF CLEARANCE OBTAIN, EXTERIOR LIGHTS SET</td>
+</tr>
+<tr>
+<td>추력 셋업</td>
+<td>THRUST 25%, SIDESTICK AS RQRD, STABILIZED TAKEOFF ANNOUNCE</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>BRAKES RELEASE, THRUST LEVERS FLX or TOGA, DIRECTIONAL CONTROL USE RUDDER</td>
+<td>PFD/ND MONITOR</td>
+</tr>
+<tr>
+<td>80 kt 전</td>
+<td></td>
+<td>TAKEOFF THRUST CHECK, THRUST SET ANNOUNCE, PFD and ENG indications MONITOR</td>
+</tr>
+<tr>
+<td>80 kt</td>
+<td>SIDESTICK RELEASE</td>
+<td></td>
+</tr>
+<tr>
+<td>100 kt</td>
+<td>100 kt CHECK</td>
+<td>ONE HUNDRED KNOTS ANNOUNCE</td>
+</tr>
+<tr>
+<td>V1</td>
+<td></td>
+<td>V1 MONITOR or ANNOUNCE</td>
+</tr>
+<tr>
+<td>VR</td>
+<td>ROTATION PERFORM</td>
+<td>ROTATION ORDER</td>
+</tr>
+<tr>
+<td>Positive climb</td>
+<td>L/G UP ORDER, AP AS RQRD</td>
+<td>POSITIVE CLIMB ANNOUNCE, L/G SELECT UP</td>
+</tr>
+<tr>
+<td>Thrust reduction alt</td>
+<td>THRUST LEVERS CL</td>
+<td>PACKS 1 and 2 ON (if applicable)</td>
+</tr>
+<tr>
+<td>Acceleration alt</td>
+<td></td>
+<td>TARGET SPEED ANNOUNCE</td>
+</tr>
+<tr>
+<td>F speed</td>
+<td>FLAPS 1 ORDER</td>
+<td>FLAPS 1 SELECT</td>
+</tr>
+<tr>
+<td>S speed</td>
+<td>FLAPS 0 ORDER</td>
+<td>FLAPS 0 SELECT, GND SPLRS DISARM, L/G CHECK UP, EXTERIOR LIGHTS SET</td>
+</tr>
+<tr>
+<td></td>
+<td>AFTER TAKEOFF C/L COMPLETE</td>
+<td>AFTER TAKEOFF C/L COMPLETE</td>
+</tr>
+</tbody>
+</table>
+<p>Takeoff reminder(HAA) = Heading(초기 배정 HDG 또는 RWY HDG), Altitude(제한 고도 또는 순항 고도, TA/TH가 14,000 ft가 아니면 포함), Airspeed(10,000 ft 아래 250 kt 외 제한이 있을 때). FLX/TOGA 세팅 후 CAPT는 V1까지 추력 레버에서 손을 떼지 않습니다.</p>
+<table>
+<thead>
+<tr>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>약 25% THR에서 안정되면 "STABILIZED, TAKE OFF"</td>
+<td></td>
+</tr>
+<tr>
+<td>FMA 낭독 "MAN, FLEX __ (TOGA), SRS, RWY (or blank), AUTO THRUST BLUE"</td>
+<td>ND에서 FMGS position(활주로 중심선) 확인 → "CHECKED"</td>
+</tr>
+<tr>
+<td>"CHECKED"</td>
+<td>80 kt 전에 각 엔진 실제 THR이 rating limit 도달 확인 → "THRUST SET"</td>
+</tr>
+<tr>
+<td>PFD 속도 크로스체크 → "CHECKED"</td>
+<td>100 kt "ONE HUNDRED KNOTS"</td>
+</tr>
+<tr>
+<td></td>
+<td>V1 "V ONE" (auto callout 모니터, 고장 시 직접)</td>
+</tr>
+<tr>
+<td></td>
+<td>VR "ROTATE"</td>
+</tr>
+<tr>
+<td></td>
+<td>로테이션 레이트 과다 또는 tail strike pitch 초과 예상 시 "PITCH"</td>
+</tr>
+<tr>
+<td>상승률 확립 "GEAR UP"</td>
+<td>VSI 양수·RA 증가 확인 "POSITIVE CLIMB" → 레버 UP 후 "GEAR UP"</td>
+</tr>
+<tr>
+<td>F speed "FLAPS ONE"</td>
+<td>F speed 이상 확인 "SPEED CHECKED" → 레버 선택, ECAM flaps 표시의 파란 숫자 확인 후 "FLAPS ONE"</td>
+</tr>
+<tr>
+<td>S speed "FLAPS ZERO"</td>
+<td>S speed 이상 확인 "SPEED CHECKED" → 레버 선택 후 "FLAPS ZERO"</td>
+</tr>
+</tbody>
+</table>
+<h2>Climb (PRO-NOR-SOP-140)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANTI ICE pb-sw</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>(10,000 ft AAL) ONE ZERO THOUSAND</td>
+<td></td>
+<td>ANNOUNCE</td>
+</tr>
+<tr>
+<td>(10,000 ft AAL) LDG sw / SEAT BELTS sw</td>
+<td></td>
+<td>OFF / AS RQRD</td>
+</tr>
+<tr>
+<td>EFIS OPTIONS</td>
+<td>AS RQRD</td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>ECAM MEMO / NAVAIDS</td>
+<td></td>
+<td>REVIEW / CLEAR</td>
+</tr>
+<tr>
+<td>OPT FL / MAX ALT</td>
+<td>CHECK</td>
+<td></td>
+</tr>
+<tr>
+<td>(Transition alt) BAROMETRIC REFERENCE</td>
+<td>SET STD/CROSSCHECK</td>
+<td>SET STD/CROSSCHECK</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>10,000 ft "ONE ZERO THOUSAND"</td>
+</tr>
+<tr>
+<td>"STANDARD RESET"</td>
+<td>Transition altitude "TRANSITION, ALTIMETER RESET STANDARD"</td>
+</tr>
+</tbody>
+</table>
+<h2>Cruise (PRO-NOR-SOP-150)</h2>
+<p>Cruise 항목은 모두 BOTH입니다: ECAM MEMO/SD PAGES REVIEW, FLIGHT PROGRESS CHECK, STEP FLIGHT LEVEL AS APPROPRIATE, OXYGEN MASK CHECK, NAV PRIMARY LOST 시 NAVIGATION ACCURACY MONITOR. Crew Duties Reference Chart 기준으로 AFS CP 조작은 AP engaged면 PF, AP 미사용이면 PM이 하고, FMS 수정은 PM(PF는 필요 시), Enroute HF SELCAL check와 위치보고는 PM입니다.</p></section><section id="tab6"><p class="tab">4. 강하 ~ 접근</p><h2 class="tt">4. Descent preparation ~ Approach (공통)</h2>
+<p>PM이 기상·FMS 준비·BTV 세팅을 하고 PF는 크로스체크와 브리핑을 합니다. 접근 중 flaps·gear는 PF 지시 → PM 속도 확인 → PM 조작 → PM 복명의 순서입니다.</p>
+<h2>Descent preparation (PRO-NOR-SOP-160)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEATHER AND LANDING INFORMATION</td>
+<td></td>
+<td>OBTAIN</td>
+</tr>
+<tr>
+<td>NAV CHARTS CLIPBOARD</td>
+<td>PREPARE</td>
+<td>PREPARE</td>
+</tr>
+<tr>
+<td>STATUS page / STATUS MORE page</td>
+<td></td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>BAROMETRIC REFERENCE</td>
+<td>PRESET</td>
+<td>PRESET</td>
+</tr>
+<tr>
+<td>SYNCHRO ECAM button</td>
+<td>CLICK</td>
+<td>CLICK</td>
+</tr>
+<tr>
+<td>LANDING CONDITIONS</td>
+<td>CONFIRM</td>
+<td>CONFIRM</td>
+</tr>
+<tr>
+<td>(착륙 조건 변경 시) LANDING PERF DATA</td>
+<td>COMPUTE → CROSSCHECK</td>
+<td>COMPUTE → CROSSCHECK</td>
+</tr>
+<tr>
+<td>FMS</td>
+<td>PREPARATION CROSSCHECK</td>
+<td>PREPARE</td>
+</tr>
+<tr>
+<td>LDG ELEVN</td>
+<td>CHECK</td>
+<td></td>
+</tr>
+<tr>
+<td>(NOTAM 등 필요 시) RUNWAY SHIFT</td>
+<td></td>
+<td>ENTER</td>
+</tr>
+<tr>
+<td>RWY COND/BRAKING ACTION</td>
+<td></td>
+<td>SELECT</td>
+</tr>
+<tr>
+<td>(BTV 사용) ND MODE PLAN, ND RANGE ZOOM, RUNWAY CHECK, RUNWAY EXIT SELECT, BTV ARM, RUNWAY LENGTH CHECK</td>
+<td></td>
+<td>수행</td>
+</tr>
+<tr>
+<td>(BRK MED 사용) BRK MED</td>
+<td></td>
+<td>ARM</td>
+</tr>
+<tr>
+<td>LANDING BRIEFING</td>
+<td>PERFORM</td>
+<td></td>
+</tr>
+<tr>
+<td>ENG 1 and 2 ANTI ICE pb-sw</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>(TOD 무렵) PA</td>
+<td>CAPT: ANNOUNCE</td>
+<td></td>
+</tr>
+<tr>
+<td>DESCENT CLEARANCE</td>
+<td></td>
+<td>OBTAIN</td>
+</tr>
+<tr>
+<td>CLEARED ALTITUDE ON AFS CP</td>
+<td>SET</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>NAV CHARTS CLIPBOARD와 변경된 LANDING PERF DATA CROSSCHECK는 표에서 두 칸에 걸쳐 있어 BOTH로 읽었습니다.</p>
+<h2>Descent (PRO-NOR-SOP-170)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DESCENT</td>
+<td>INITIATE, MONITOR/ADJUST</td>
+<td></td>
+</tr>
+<tr>
+<td>EFIS OPTIONS</td>
+<td>AS RQRD</td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>(TL 접근·고도 허가 시) BAROMETRIC REFERENCE</td>
+<td>SET/CROSSCHECK</td>
+<td>SET/CROSSCHECK</td>
+</tr>
+<tr>
+<td>(약 10,000 ft) ONE ZERO THOUSAND</td>
+<td></td>
+<td>ANNOUNCE</td>
+</tr>
+<tr>
+<td>(약 10,000 ft) LDG sw / SEAT BELTS sw</td>
+<td></td>
+<td>ON / 3 CHIMES THEN ON</td>
+</tr>
+<tr>
+<td>CSTR pb on EFIS CP / LS pb</td>
+<td>ON / AS RQRD</td>
+<td>ON / AS RQRD</td>
+</tr>
+<tr>
+<td>NAVAIDS</td>
+<td>AS RQRD/CHECK</td>
+<td></td>
+</tr>
+<tr>
+<td>(NAV PRIMARY LOST) NAVIGATION ACCURACY</td>
+<td>MONITOR</td>
+<td></td>
+</tr>
+<tr>
+<td>APPROACH C/L</td>
+<td>COMPLETE</td>
+<td>COMPLETE</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TOD 무렵 CAPT PA "CABIN CREW, PREPARE FOR LANDING"</td>
+<td></td>
+</tr>
+<tr>
+<td>"____ inHg/hPa RESET"</td>
+<td>TL 접근·통과 시 "TRANSITION, ALTIMETER RESET ____ inHg/hPa"</td>
+</tr>
+<tr>
+<td>"CHECKED"</td>
+<td>약 10,000 ft(공항 표고 고려) "ONE ZERO THOUSAND"</td>
+</tr>
+<tr>
+<td>객실 통보 "LANDING SIGNAL"</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Approach — 공통 구성 절차 (PRO-NOR-SOP-180-B)</h2>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial approach</td>
+<td>APPROACH PHASE CHECK/ACTIVATE¹, MANAGED SPEED CHECK, FLIGHT PATH MONITOR, SPEED BRAKES AS RQRD</td>
+<td>F-PLN SEQUENCING ADJUST, NAV ACCURACY MONITOR</td>
+</tr>
+<tr>
+<td>FLAPS 1 pseudo WPT까지</td>
+<td>FLAPS 1 ORDER, S SPEED CHECK or SET¹</td>
+<td>FLAPS 1 SELECT</td>
+</tr>
+<tr>
+<td>FLAPS 2 pseudo WPT까지</td>
+<td>FLAPS 2 ORDER</td>
+<td>FLAPS 2 SELECT</td>
+</tr>
+<tr>
+<td>Flaps 2</td>
+<td>L/G DOWN ORDER</td>
+<td>L/G lever SELECT DOWN, RWY COND/BRAKING ACTION CONFIRM, AUTO BRAKE CONFIRM, GND SPLRS ARM, EXTERIOR LIGHTS SET</td>
+</tr>
+<tr>
+<td>L/G down</td>
+<td>FLAPS 3 ORDER</td>
+<td>FLAPS 3 SELECT, L/G DOWNLOCK INDICATION ON PFD CHECK</td>
+</tr>
+<tr>
+<td>Flaps 3</td>
+<td>FLAPS FULL ORDER</td>
+<td>FLAPS FULL SELECT, A/THR CHECK IN SPEED MODE OR OFF</td>
+</tr>
+<tr>
+<td></td>
+<td>SLIDING TABLE STOW</td>
+<td>SLIDING TABLE STOW, LDG MEMO CHECK NO BLUE</td>
+</tr>
+<tr>
+<td></td>
+<td>BEFORE LANDING C/L COMPLETE</td>
+<td>BEFORE LANDING C/L COMPLETE, FLIGHT PARAMETERS MONITOR</td>
+</tr>
+</tbody>
+</table>
+<p>¹ AP ON이면 PF, AP OFF면 PM이 합니다. 상황에 따라 PF가 PM에게 요청할 수 있습니다. XLS·FPA 접근의 GO-AROUND ALTITUDE SET에도 같은 규칙이 적용됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"ACTIVATE APPROACH PHASE" → "CONFIRMED"</td>
+<td>"CONFIRM?"</td>
+</tr>
+<tr>
+<td>"FLAPS ONE"</td>
+<td>VFE next 아래·감속 중 확인 "SPEED CHECKED" → 레버 1, PFD flaps 파란 숫자 확인 "FLAPS ONE"</td>
+</tr>
+<tr>
+<td>"FLAPS TWO"</td>
+<td>"SPEED CHECKED" → "FLAPS TWO"</td>
+</tr>
+<tr>
+<td>"GEAR DOWN"</td>
+<td>L/G DOWN 선택, LDG GEAR 표시 확인 후 "GEAR DOWN"</td>
+</tr>
+<tr>
+<td>"FLAPS THREE"</td>
+<td>"SPEED CHECKED" → "FLAPS THREE"</td>
+</tr>
+<tr>
+<td>"FLAPS FULL"</td>
+<td>"SPEED CHECKED" → "FLAPS FULL"</td>
+</tr>
+</tbody>
+</table></section><section id="tab7"><p class="tab">5. 접근 방식별</p><h2 class="tt">5. 접근 방식별 task sharing·callout</h2>
+<p>모든 접근에서 최저고도의 LANDING / GO AROUND 결심 콜은 PF가 아니라 <strong>CAPT</strong>가 하고, PM은 auto callout을 모니터하거나 직접 콜합니다. CAT II/III는 CAPT가 PF입니다.</p>
+<h2>공통 최종접근 콜아웃 (XLS·RNP AR·FPA)</h2>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000 ft HAT</td>
+<td>"STABILIZED" / "VMC CORRECTING" / "GO AROUND, FLAPS"</td>
+<td>auto callout 모니터 또는 "ONE THOUSAND", 이어서 "CLEARED TO LAND" / "CONTINUE"</td>
+</tr>
+<tr>
+<td>500 ft HAT</td>
+<td>"STABILIZED" / "GO AROUND, FLAPS"</td>
+<td>"FIVE HUNDRED"</td>
+</tr>
+<tr>
+<td>Minimum +100 ft</td>
+<td>"CHECKED"</td>
+<td>"ONE HUNDRED ABOVE"</td>
+</tr>
+<tr>
+<td>Minimum</td>
+<td>CAPT: 시정 충분 "LANDING" / 불충분 "GO AROUND, FLAPS"</td>
+<td>"MINIMUM"</td>
+</tr>
+</tbody>
+</table>
+<p>Operational policy(Scan policy)상 Inside &amp; Outside를 보는 조종사는 DA(H)/MDA(H)+50 ft 전에 "APPROACH LIGHT IN SIGHT" 또는 "RUNWAY IN SIGHT"를 콜하고, 근접 평행 활주로 비정밀·시계접근에서는 "RUNWAY XXX IN SIGHT"를 콜합니다.</p>
+<h2>XLS (ILS/FLS) 접근</h2>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descent prep</td>
+<td>(FLS) FMS ACTIVE F-PLN·FLS DATA CHECK, FMS POSITION/MONITOR COMPLETE, GO-AROUND STRATEGY REVIEW</td>
+<td>WEATHER AND LANDING INFORMATION OBTAIN, (FLS) F-PLN·FLS DATA CHECK, (ILS G/S OUT) G/S DESELECT, FMS POSITION/MONITOR COMPLETE</td>
+</tr>
+<tr>
+<td>Descent</td>
+<td>(FLS) FLS CAPABILITY CHECK, BARO SET/CROSSCHECK</td>
+<td>BARO SET/CROSSCHECK</td>
+</tr>
+<tr>
+<td>Initial~final</td>
+<td>APPR pb PRESS, F-LOC(LOC)·F-G/S(G/S) CHECK ARMED, (ILS) AP 1+2 ON, CAPTURE MONITOR, GO-AROUND ALTITUDE SET¹(AP OFF면 PM)</td>
+<td>(autoland) APPROACH AND LANDING CAPABILITY CHECK</td>
+</tr>
+<tr>
+<td>Final</td>
+<td></td>
+<td>FLIGHT PARAMETERS MONITOR, ONE HUNDRED ABOVE·MINIMUM MONITOR or ANNOUNCE</td>
+</tr>
+</tbody>
+</table>
+<p>¹ AP ON이면 PF, AP OFF면 PM. 상황에 따라 PF가 PM에게 요청할 수 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ILS 식별 후 "CHECKED"</td>
+<td>ILS ident 확인 "_____ IDENTIFIED"</td>
+</tr>
+<tr>
+<td>접근 허가 후 APPR pb PRESS "APPROACH ARM" (수동비행: "ARM APPROACH" 지시)</td>
+<td>"CHECKED" (수동비행: "APPROACH ARM")</td>
+</tr>
+<tr>
+<td>AP 1+2 ON "AP 1 &amp; 2 ON", 이어서 "G/S, LOC BLUE, LAND 3 DUAL, AUTOPILOT 1 AND 2"</td>
+<td>"CHECKED"</td>
+</tr>
+<tr>
+<td>"CHECKED"</td>
+<td>LOC index 첫 움직임 "LOCALIZER ALIVE"</td>
+</tr>
+<tr>
+<td>"LOC STAR" → "LOC"</td>
+<td>"CHECKED" (각각)</td>
+</tr>
+<tr>
+<td>"CHECKED"</td>
+<td>G/S index 첫 움직임 "GLIDE SLOPE ALIVE"</td>
+</tr>
+<tr>
+<td>"G/S STAR", GA ALT SET "GO AROUND ALTITUDE ____ SET", "G/S"</td>
+<td>G/S capture 고도·거리 확인 "____ MILES, ____ (altitude)", "_____ CHECKED", "CHECKED"</td>
+</tr>
+<tr>
+<td>수동비행: "SET GO AROUND ALTITUDE ( )" → "( ) CHECKED"</td>
+<td>"( ) SET"</td>
+</tr>
+<tr>
+<td>(autoland) 350 ft AGL/RA LAND on FMA "LAND"</td>
+<td>"CHECKED"</td>
+</tr>
+</tbody>
+</table>
+<p>false glide slope capture가 의심되고 시계를 유지할 수 없으면 go-around합니다. 거리는 F-PLN page의 DIST로 확인합니다.</p>
+<h2>CAT II / CAT III (KAL)</h2>
+<p>CAT II/III는 항상 왼쪽 좌석 CAPT가 PF이고, 오른쪽 좌석 PM은 해당 자격이 있는 CAPT만 가능합니다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FLIGHT CREW QUALIFICATION AND CURRENCY / AIRCRAFT TECHNICAL STATUS / AIRPORT STATUS</td>
+<td>CHECK</td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>LANDING BRIEFING</td>
+<td>PERFORM</td>
+<td></td>
+</tr>
+<tr>
+<td>(1,000 ft HAT 위) ECAM ACTIONS / APPR AND LDG CAPABILITY ON FMA / REQUIRED EQUIPMENT / RVR</td>
+<td>BOTH</td>
+<td>BOTH</td>
+</tr>
+<tr>
+<td>(필요 시) DH</td>
+<td></td>
+<td>ADJUST</td>
+</tr>
+<tr>
+<td>(필요 시) LANDING BRIEFING</td>
+<td>UPDATE</td>
+<td></td>
+</tr>
+<tr>
+<td>(DH 있음) Minimum +100 ft</td>
+<td></td>
+<td>ONE HUNDRED ABOVE MONITOR OR ANNOUNCE</td>
+</tr>
+<tr>
+<td>(DH 있음) Minimum</td>
+<td>LANDING OR GO-AROUND ANNOUNCE</td>
+<td>MINIMUM MONITOR OR ANNOUNCE</td>
+</tr>
+<tr>
+<td>(No DH) 100 ft RA, 고장 없음</td>
+<td>LAND 3 DUAL ANNOUNCE</td>
+<td>ALERT HEIGHT ANNOUNCE</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>350 ft RA</td>
+<td>LAND on FMA "LAND" / 문제 시 "GO-AROUND, FLAPS"</td>
+<td>"CHECKED" / LAND 미표시 또는 course 오류 시 "NO LAND"</td>
+</tr>
+<tr>
+<td>AUTO LAND light flashing</td>
+<td>"GO-AROUND, FLAPS"</td>
+<td>"NO AUTOLAND"</td>
+</tr>
+<tr>
+<td>(DH) Minimum +100 ft</td>
+<td>"CHECKED"</td>
+<td>"ONE HUNDRED ABOVE"</td>
+</tr>
+<tr>
+<td>(DH) Minimum</td>
+<td>"LANDING" / "GO-AROUND, FLAPS"</td>
+<td>"MINIMUM"</td>
+</tr>
+<tr>
+<td>(AH) 100 ft RA</td>
+<td>"LAND 3 DUAL"</td>
+<td>auto "ONE HUNDRED" 모니터, "ALERT HEIGHT"</td>
+</tr>
+</tbody>
+</table>
+<p>1,000 ft AGL 위에서 amber caution이나 capability 저하가 생기면 위 BOTH 항목을 마치고 계속할 수 있습니다. 1,000 ft까지 못 끝내거나, 1,000 ft 아래에서 생기면 CAPT가 go-around합니다. LAND3 DUAL은 100 ft(AH) 아래에서 AUTOLAND warning이 없는 한 계속합니다. BTV로 착륙해 남은 300 m에서 GS 10 kt 초과 시 CAPT가 pedal braking합니다.</p>
+<h2>RNP AR (APP-DES)</h2>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descent prep</td>
+<td>F-PLN page CHECK, GO-AROUND STRATEGY REVIEW</td>
+<td>WEATHER AND LANDING INFORMATION OBTAIN, F-PLN page CHECK</td>
+</tr>
+<tr>
+<td>Descent</td>
+<td>RNP AR CAPABILITY CHECK, TERR ON ND DISPLAY, BARO SET/CROSSCHECK</td>
+<td>TERR ON ND DISPLAY, BARO SET/CROSSCHECK</td>
+</tr>
+<tr>
+<td>Approach</td>
+<td>FD or AP/FD USE, APPR pb PRESS, NAV and APP-DES CHECK ENGAGED, GO-AROUND ALTITUDE SET</td>
+<td></td>
+</tr>
+<tr>
+<td>Final</td>
+<td>FLIGHT PARAMETERS MONITOR</td>
+<td>FLIGHT PARAMETERS MONITOR, ONE HUNDRED ABOVE·MINIMUM MONITOR or ANNOUNCE</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>APPR pb PRESS "APPROACH ARM, APP-DES BLUE"</td>
+<td>"CHECKED"</td>
+</tr>
+<tr>
+<td>NAV engaged "NAV"</td>
+<td>"CHECKED"</td>
+</tr>
+<tr>
+<td>APP-DES engaged "APP-DES", "GO-AROUND ALTITUDE OOOO SET"</td>
+<td>"CHECKED", "OOOO CHECKED"</td>
+</tr>
+</tbody>
+</table>
+<h2>FPA (LOC·ILS G/S OUT·비정밀)</h2>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descent prep</td>
+<td>FMS ACTIVE F-PLN CHECK, FMS POSITION/MONITOR COMPLETE, GO-AROUND STRATEGY REVIEW</td>
+<td></td>
+</tr>
+<tr>
+<td>Descent</td>
+<td>(10,000 ft AAL) NAV ACCURACY CHECK, (RNAV GNSS) NAV PRIMARY CHECK, BARO SET/CROSSCHECK</td>
+<td>BARO SET/CROSSCHECK</td>
+</tr>
+<tr>
+<td>Approach</td>
+<td>LATERAL GUIDANCE MODE SET, (LOC·G/S OUT) LOC pb PRESS·CHECK ARMED, LATERAL PATH INTERCEPT, TRK-FPA pb SELECT, FPA SET, FDP 0.3 NM 전 FPA knob PULL, FPA MODE CHECK ENGAGED, POSITION/FLIGHT PATH MONITOR/ADJUST, GO-AROUND ALTITUDE SET¹(AP OFF면 PM)</td>
+<td>FLIGHT PARAMETERS MONITOR, ONE HUNDRED ABOVE·MINIMUM MONITOR or ANNOUNCE</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(LOC only·G/S OUT LP) LOC pb PRESS "LOCALIZER ARM", "LOC BLUE"</td>
+<td>"CHECKED"</td>
+</tr>
+<tr>
+<td>수동비행: "ARM LOCALIZER" 지시</td>
+<td>LOC pb PRESS "LOCALIZER ARM"</td>
+</tr>
+<tr>
+<td>"CHECKED"</td>
+<td>"LOCALIZER ALIVE"</td>
+</tr>
+<tr>
+<td>"LOC STAR" → "LOC"</td>
+<td>"CHECKED" (각각)</td>
+</tr>
+<tr>
+<td>TRK-FPA 선택, FPA 세팅 "FPA ____ SET"</td>
+<td>"CHECKED"</td>
+</tr>
+<tr>
+<td>FDP 0.3 NM 전 FPA selector PULL. GA altitude보다 아래로 내려간 뒤 GA ALT SET "GA ALTITUDE (0000) SET"</td>
+<td>POSITION/FLT PATH MONITOR, "(0000) CHECKED"</td>
+</tr>
+</tbody>
+</table></section><section id="tab8"><p class="tab">6. 착륙 · 복행</p><h2 class="tt">6. Landing · Go-around</h2>
+<p>착륙에서는 PM(autoland는 F/O)이 spoilers·reverse·autobrake·감속·속도 콜을 맡고, PF(autoland는 CAPT)는 조작을 맡습니다.</p>
+<h2>Manual landing (PRO-NOR-SOP-210)</h2>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>AP OFF</td>
+<td></td>
+</tr>
+<tr>
+<td>약 40 ft RA</td>
+<td>FLARE PERFORM, THRUST LEVERS IDLE</td>
+<td>ATTITUDE MONITOR</td>
+</tr>
+<tr>
+<td>Touchdown</td>
+<td>DEROTATION INITIATE, ALL REVERSER LEVERS REV MAX or REV IDLE, DIRECTIONAL CONTROL ENSURE</td>
+<td>GND SPLRS CHECK/ANNOUNCE, REVERSERS CHECK/ANNOUNCE</td>
+</tr>
+<tr>
+<td>Autobrake 사용</td>
+<td></td>
+<td>AUTO BRK CHECK/ANNOUNCE, MONITOR</td>
+</tr>
+<tr>
+<td>Autobrake 미사용</td>
+<td>BRAKES AS RQRD</td>
+<td>DECELERATION CHECK/ANNOUNCE</td>
+</tr>
+<tr>
+<td>80 kt</td>
+<td>ALL REVERSER LEVERS IDLE</td>
+<td>EIGHTY KNOTS ANNOUNCE</td>
+</tr>
+<tr>
+<td>Taxi speed</td>
+<td>ALL REVERSER LEVERS STOW, AUTO BRK DISENGAGE</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Auto land</h2>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>350 ft RA</td>
+<td>LAND ON FMA CHECK/ANNOUNCE, ILS COURSE CHECK</td>
+<td></td>
+</tr>
+<tr>
+<td>50~40 ft RA</td>
+<td>FLARE MONITOR</td>
+<td>FLARE ON FMA CHECK/ANNOUNCE</td>
+</tr>
+<tr>
+<td>약 30 ft RA</td>
+<td></td>
+<td>THR IDLE ON FMA CHECK</td>
+</tr>
+<tr>
+<td>10 ft RA "Retard"</td>
+<td>THRUST LEVERS IDLE, LATERAL GUIDANCE MONITOR</td>
+<td></td>
+</tr>
+<tr>
+<td>Touchdown</td>
+<td>(AUTO ROLL OUT) AP KEEP ON UNTIL END OF ROLL OUT, ALL REVERSER LEVERS REV MAX or REV IDLE, DIRECTIONAL CONTROL MONITOR</td>
+<td>ROLL OUT ON FMA CHECK/ANNOUNCE, GND SPLRS·REVERSERS CHECK/ANNOUNCE</td>
+</tr>
+<tr>
+<td>Autobrake 사용</td>
+<td></td>
+<td>AUTO BRK CHECK/ANNOUNCE, MONITOR</td>
+</tr>
+<tr>
+<td>Autobrake 미사용</td>
+<td>BRAKES AS RQRD</td>
+<td>DECELERATION CHECK/ANNOUNCE</td>
+</tr>
+<tr>
+<td>80 kt</td>
+<td>ALL REVERSER LEVERS IDLE</td>
+<td>EIGHTY KNOTS ANNOUNCE</td>
+</tr>
+<tr>
+<td>Taxi speed</td>
+<td>REVERSERS STOW, AUTO BRK DISENGAGE, (AUTO ROLL OUT) 활주로 이탈 시 AP OFF</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Landing callouts</h2>
+<table>
+<thead>
+<tr>
+<th>상황</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(Autoland) 40 ft RA FLARE engaged</td>
+<td></td>
+<td>"FLARE"</td>
+</tr>
+<tr>
+<td>(Autoland) 40 ft RA FLARE 미engaged</td>
+<td>"GO AROUND, FLAPS"</td>
+<td>"NO FLARE"</td>
+</tr>
+<tr>
+<td>(Autoland) 접지 ROLL OUT engaged</td>
+<td></td>
+<td>"ROLL OUT"</td>
+</tr>
+<tr>
+<td>Ground spoilers</td>
+<td></td>
+<td>전개 "SPOILERS" / 미전개 "NO SPOILERS"</td>
+</tr>
+<tr>
+<td>Reverse</td>
+<td>Both reverser levers REV MAX or REV IDLE</td>
+<td>E/WD REV green "REVERSE GREEN" / 이상 시 "NO REVERSE ENGINE ___" or "NO REVERSE"</td>
+</tr>
+<tr>
+<td>Autobrake</td>
+<td></td>
+<td>FMA 모드 "BTV" / "BTV CONTAM" / "BRK MED"</td>
+</tr>
+<tr>
+<td>감속</td>
+<td></td>
+<td>PFD speed trend 확인 "DECEL" / autobrake armed인데 감속 없음 "NO DECEL"</td>
+</tr>
+<tr>
+<td>속도</td>
+<td></td>
+<td>"EIGHTY KNOTS", "SIXTY KNOTS", "FORTY KNOTS"(미끄러운 활주로, autoland는 CAT II/III 포함)</td>
+</tr>
+<tr>
+<td>(Autoland) roll out 끝(늘어도 활주로 이탈 시)</td>
+<td>AP 해제 "AUTO PILOT OFF"</td>
+<td></td>
+</tr>
+<tr>
+<td>Autobrake 해제</td>
+<td>(manual) 20 kt 전 해제, 브레이크 페달 사용 시 "MANUAL BRAKES"</td>
+<td>DECEL light off 확인 "CHECKED" / PF 콜 없으면 "AUTOBRAKE OFF"</td>
+</tr>
+</tbody>
+</table>
+<h2>Go-around (PRO-NOR-SOP-220)</h2>
+<table>
+<thead>
+<tr>
+<th>시점</th>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시작(3가지 동시)</td>
+<td>THRUST LEVERS TOGA THEN FLX/MCT, ROTATION PERFORM, GO-AROUND ANNOUNCE</td>
+<td>FLIGHT PARAMETERS MONITOR, FLAPS lever SELECT AS RQRD</td>
+</tr>
+<tr>
+<td></td>
+<td>FMA ANNOUNCE</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>POSITIVE CLIMB ANNOUNCE</td>
+</tr>
+<tr>
+<td></td>
+<td>L/G UP ORDER</td>
+<td>L/G UP</td>
+</tr>
+<tr>
+<td></td>
+<td>NAV or HDG AS RQRD</td>
+<td>GO-AROUND ALTITUDE CHECK</td>
+</tr>
+<tr>
+<td>GA thrust reduction alt</td>
+<td>THRUST LEVERS CL</td>
+<td></td>
+</tr>
+<tr>
+<td>GA acceleration alt</td>
+<td>SPEED TARGET MONITOR, FLAPS ORDER RETRACTION ON SCHEDULE</td>
+<td>FLAPS RETRACT, GND SPLRS DISARM, L/G CHECK UP, EXTERIOR LIGHTS SET</td>
+</tr>
+<tr>
+<td>(필요 시) Transition alt</td>
+<td>BARO SET STD/CROSSCHECK</td>
+<td>BARO SET STD/CROSSCHECK</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>PF</th>
+<th>PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TOGA → FLX/MCT, rotation과 동시에 "GO-AROUND / FLAPS"</td>
+<td>flap 한 단계 올리고 "FLAPS ONE STEP"</td>
+</tr>
+<tr>
+<td>FMA "MAN, GA SOFT / TOGA, SRS, NAV (GA TRK), A/THR BLUE"</td>
+<td></td>
+</tr>
+<tr>
+<td>상승률 확립</td>
+<td>VSI 양수·RA 증가 "POSITIVE CLIMB"</td>
+</tr>
+<tr>
+<td>"GEAR UP"</td>
+<td>"GEAR UP"</td>
+</tr>
+<tr>
+<td>FMA에 LVR CLB 깜박임 "LEVER CLIMB, THRUST CLIMB, AUTO THRUST"</td>
+<td>"CHECKED"</td>
+</tr>
+<tr>
+<td>F speed "FLAPS ONE", S speed "FLAPS ZERO"</td>
+<td>"SPEED CHECKED" → 레버 선택 → "FLAPS ONE" / "FLAPS ZERO"</td>
+</tr>
+</tbody>
+</table></section><section id="tab9"><p class="tab">7. 착륙 후 ~ Securing</p><h2 class="tt">7. After landing ~ Securing</h2>
+<p>착륙 후에는 다시 CAPT/F/O 구분이며, CAPT는 브레이크·엔진 컨트롤과 지상 연락을, F/O는 시스템 정리와 게이트 진입 콜을 맡습니다.</p>
+<h2>After landing (PRO-NOR-SOP-230)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GND SPLRS</td>
+<td>DISARM</td>
+<td></td>
+</tr>
+<tr>
+<td>FLAPS</td>
+<td></td>
+<td>RETRACT</td>
+</tr>
+<tr>
+<td>EXTERIOR LIGHTS</td>
+<td></td>
+<td>SET</td>
+</tr>
+<tr>
+<td>APU</td>
+<td></td>
+<td>START</td>
+</tr>
+<tr>
+<td>ANTI ICE</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>ND RANGE selector</td>
+<td>ZOOM, AS APPROPRIATE</td>
+<td>ZOOM, AS APPROPRIATE</td>
+</tr>
+<tr>
+<td>TAXI pb on EFIS CP</td>
+<td>AS RQRD</td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>WX pb</td>
+<td>CHECK OFF</td>
+<td>CHECK OFF</td>
+</tr>
+<tr>
+<td>BRAKE TEMPERATURE</td>
+<td></td>
+<td>MONITOR</td>
+</tr>
+<tr>
+<td>BRAKE FAN pb</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>AFTER LANDING C/L</td>
+<td>COMPLETE</td>
+<td>COMPLETE</td>
+</tr>
+</tbody>
+</table>
+<p>콜아웃: ECAM WHEEL SD page에서 브레이크 온도 편차·고온을 확인하고, 필요하면 CAPT가 "BRAKE FAN ON".</p>
+<h2>Parking (PRO-NOR-SOP-250)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACCU PRESS</td>
+<td>CHECK</td>
+<td></td>
+</tr>
+<tr>
+<td>PARK BRK handle / indication</td>
+<td>ON / CHECK DISPLAYED</td>
+<td></td>
+</tr>
+<tr>
+<td>ANTI ICE</td>
+<td></td>
+<td>OFF</td>
+</tr>
+<tr>
+<td>APU BLEED pb-sw</td>
+<td></td>
+<td>ON</td>
+</tr>
+<tr>
+<td>ENG 1, 2 MASTER LEVERS</td>
+<td>OFF</td>
+<td></td>
+</tr>
+<tr>
+<td>BEACON sw</td>
+<td>OFF</td>
+<td></td>
+</tr>
+<tr>
+<td>WING sw</td>
+<td></td>
+<td>OFF</td>
+</tr>
+<tr>
+<td>EXTERIOR LIGHTS / FUEL PUMPS / ELM pb-sw</td>
+<td></td>
+<td>SET / OFF / OFF</td>
+</tr>
+<tr>
+<td>SEAT BELTS sw</td>
+<td>OFF</td>
+<td></td>
+</tr>
+<tr>
+<td>XPDR</td>
+<td></td>
+<td>STBY</td>
+</tr>
+<tr>
+<td>SLIDES</td>
+<td>CHECK DISARMED</td>
+<td></td>
+</tr>
+<tr>
+<td>IRS PERFORMANCE / FUEL QUANTITY</td>
+<td></td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>GROUND CONTACT</td>
+<td>ESTABLISH</td>
+<td></td>
+</tr>
+<tr>
+<td>PARK BRK handle</td>
+<td>AS RQRD</td>
+<td></td>
+</tr>
+<tr>
+<td>BRAKE FAN pb</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>SHUTDOWN C/L</td>
+<td>COMPLETE</td>
+<td>COMPLETE</td>
+</tr>
+<tr>
+<td>LOGBOOK</td>
+<td>COMPLETE</td>
+<td></td>
+</tr>
+<tr>
+<td>CLOSE FLIGHT button</td>
+<td>CLICK</td>
+<td>CLICK</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[R05] Parking 전원 절차(F/O)</strong>: APU를 쓰지 않으면 EXT 1(2) pb CHECK AVAIL → ON. 전원이 하나만 있으면 EXT PWR 2를 연결하고, 둘이면 EXT PWR 2를 먼저 연결합니다. APU를 쓰면 APU START pb CHECK AVAIL. 이후 고추력 사용 5분 경과 후 CAPT가 ENG MASTER LEVERS OFF.</p>
+<table>
+<thead>
+<tr>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"CHECKED" (각 콜에), 왼쪽 확인 "LEFT CLEAR"</td>
+<td>게이트 접근 "APPROACHING GATE ___, SOLID LINE (or DASHED LINE)" / 마샬러 유도 시 "MARSHALLER INSIGHT" 또는 표시 기종 확인(예: "A350-900", "A359") / "RIGHT CLEAR"</td>
+</tr>
+<tr>
+<td>"CHECKED"</td>
+<td>accumulator pressure 확인 "BRAKE PRESSURE NORMAL"</td>
+</tr>
+<tr>
+<td>"CHECKED"</td>
+<td>필요할 때마다 속도 "SPEED ___"</td>
+</tr>
+<tr>
+<td>"CHECKED"</td>
+<td>색 표시기가 녹색→호박색 "AMBER"</td>
+</tr>
+<tr>
+<td>"CHECKED"</td>
+<td>"APPROACHING TO STOP POSITION"</td>
+</tr>
+<tr>
+<td></td>
+<td>정지 위치 "STOP"</td>
+</tr>
+<tr>
+<td>PARK BRK ON 후 slats/flaps display의 PARK BRK 표시 확인 "PARKING BRAKE SET"</td>
+<td>PARK BRK 표시 확인 "CHECKED"</td>
+</tr>
+</tbody>
+</table>
+<h2>Securing the aircraft (PRO-NOR-SOP-260)</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>CAPT</th>
+<th>F/O</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PARK BRK handle / indication</td>
+<td>ON / CHECK DISPLAYED</td>
+<td></td>
+</tr>
+<tr>
+<td>All IR MODE selectors</td>
+<td>OFF</td>
+<td></td>
+</tr>
+<tr>
+<td>OXYGEN CREW SUPPLY pb-sw</td>
+<td></td>
+<td>OFF</td>
+</tr>
+<tr>
+<td>EXTERIOR LIGHTS / APU BLEED</td>
+<td></td>
+<td>OFF / OFF</td>
+</tr>
+<tr>
+<td>EXT pb</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+<tr>
+<td>APU MASTER SW / EMER EXIT LT sw / SIGNS sw</td>
+<td></td>
+<td>OFF</td>
+</tr>
+<tr>
+<td>ALL EFB LAPTOPS</td>
+<td>SWITCH OFF</td>
+<td></td>
+</tr>
+<tr>
+<td>SECURING THE AIRCRAFT C/L</td>
+<td>COMPLETE</td>
+<td>COMPLETE</td>
+</tr>
+<tr>
+<td>ALL BAT pb-sw (BAT 2, BAT EMER 2, BAT EMER 1, BAT 1 순)</td>
+<td></td>
+<td>OFF</td>
+</tr>
+<tr>
+<td>GND SVCE CTL sw</td>
+<td></td>
+<td>AS RQRD</td>
+</tr>
+</tbody>
+</table>
+<p>지상에서 기체가 정지한 상태일 때 ENG MASTER lever는 CAPT가 OFF합니다(Crew Duties Reference Chart 주석).</p></section><section id="tab10"><p class="tab">8. Standard Callouts</p><h2 class="tt">8. Standard Callouts (PRO-NOR-SCO)</h2>
+<p>Standard Callouts 챕터는 SOP에 나오는 콜아웃을 보완하는 공통 규칙입니다. AFS CP·FMS 조작은 모두 PFD·ND에서 확인합니다(예: "FL 350 blue", "FL 200 magenta").</p>
+<h2>Checklist·명령 용어</h2>
+<table>
+<thead>
+<tr>
+<th>용어</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"CHECK"</td>
+<td>상대에게 항목 확인을 지시</td>
+</tr>
+<tr>
+<td>"CHECKED"</td>
+<td>확인했다는 응답</td>
+</tr>
+<tr>
+<td>"CROSSCHECKED"</td>
+<td>양쪽 석의 정보를 대조해 확인</td>
+</tr>
+<tr>
+<td>"STANDBY CHECKLIST" / "CONTINUE CHECKLIST" / "__ CHECKLIST COMPLETE"</td>
+<td>체크리스트 중단 / 재개 / 완료</td>
+</tr>
+<tr>
+<td>"SET"</td>
+<td>AFS CP 노브를 돌려 값만 설정, 모드 변경 없음(예: "SET GO AROUND ALTITUDE __ FT", "SET QNH __", "SET FL __", "SET HDG __")</td>
+</tr>
+<tr>
+<td>"MANAGE"</td>
+<td>노브를 눌러 managed 모드·타깃 engage/arm(예: "MANAGE NAV", "MANAGE SPEED", "FL 190 SET", "ALT MANAGE")</td>
+</tr>
+<tr>
+<td>"PULL"</td>
+<td>노브를 당겨 selected 모드·타깃 engage(예: "PULL HDG 090", "PULL SPEED 250 kt", "ALT PULL"). 값이 이미 설정돼 있으면 "PULL HDG", "PULL SPEED", "FL PULL"처럼 숫자 생략</td>
+</tr>
+<tr>
+<td>V/S·FPA</td>
+<td>"V/S Plus(Minus) 700 PULL", "FPA Minus 3° PULL", "PUSH TO LEVEL OFF" (managed 기능 없음)</td>
+</tr>
+<tr>
+<td>"PRESS ALT"</td>
+<td>ALT pb로 즉시 level off</td>
+</tr>
+<tr>
+<td>"ARM __"</td>
+<td>AFS CP 컨트롤을 눌러 arm(예: "ARM APPROACH", "ARM LOC")</td>
+</tr>
+<tr>
+<td>"ON" / "OFF"</td>
+<td>AP, FD, A/THR, bird(예: "BIRD ON")</td>
+</tr>
+</tbody>
+</table>
+<h2>Speed·Altitude·Heading 변경 콜아웃</h2>
+<p>AP 비행에서는 PF가 직접 조작하고 콜하며 PM이 "CHECKED"합니다. 수동비행(Manual Flight)에서는 PF가 지시하고 PM이 조작한 뒤 복명합니다.</p>
+<table>
+<thead>
+<tr>
+<th>상황</th>
+<th>AP: PF</th>
+<th>AP: PM</th>
+<th>Manual: PF 지시</th>
+<th>Manual: PM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selected → Managed SPD</td>
+<td>"MANAGE SPD"</td>
+<td>"CHECKED"</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Managed → Selected SPD</td>
+<td>"PULL SPD (250)"</td>
+<td>"CHECKED"</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Selected SPD 변경</td>
+<td>"SPD (200) SET"</td>
+<td>"CHECKED"</td>
+<td>"SET SPD (200)" → "CHECKED"</td>
+<td>"SPD (200) SET"</td>
+</tr>
+<tr>
+<td>ALT(CRZ) → DES(CLB)</td>
+<td>"(FL150) SET", "ALT MANAGE", "THR DES(IDLE), DES, ALT BLUE"</td>
+<td>"(FL 150) CHECKED", "CHECKED"</td>
+<td>"SET (7000)" → "(7000) CHECKED", "ALT MANAGE" → "THR CLB, CLB, ALT BLUE"</td>
+<td>"(7000) SET", "ALT MANAGE", "CHECKED"</td>
+</tr>
+<tr>
+<td>ALT CSTR 있는 DES (FL150, CSTR FL170)</td>
+<td>"FL (150) SET", "ALT MANAGE", "THR DES(IDLE), DES", "ALT, FL (170) MAGENTA"</td>
+<td>"FL (150) CHECKED", "CHECKED"</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DES(CLB) → OPEN DES(CLB)</td>
+<td>"ALT PULL", "THR IDLE, OPEN DES", "ALT BLUE"</td>
+<td>"CHECKED"</td>
+<td>"ALT PULL" → "THR CLB, OPEN CLB", "ALT BLUE"</td>
+<td>"ALT PULL", "CHECKED"</td>
+</tr>
+<tr>
+<td>OPEN DES(CLB) → DES(CLB)</td>
+<td>"ALT MANAGE", "THR DES(IDLE), DES", "ALT BLUE"</td>
+<td>"CHECKED"</td>
+<td>"ALT MANAGE" → "THR CLB, CLB", "ALT BLUE"</td>
+<td>"ALT MANAGE", "CHECKED"</td>
+</tr>
+<tr>
+<td>CLB(DES) 중 고도 변경</td>
+<td>"FL (310) SET"</td>
+<td>"FL (310) CHECKED"</td>
+<td>"SET (3000)" → "(3000) CHECKED"</td>
+<td>"(3000) SET"</td>
+</tr>
+<tr>
+<td>NAV → HDG (mode reversion)</td>
+<td>"PULL HDG (220)", "SPEED, V/S, HDG"</td>
+<td>"CHECKED"</td>
+<td>"PULL HDG (180)" → "THR CLB, OPEN CLB, HDG"</td>
+<td>"PULL HDG (180)", "CHECKED"</td>
+</tr>
+<tr>
+<td>HDG → NAV</td>
+<td>"MANAGE NAV", "NAV"</td>
+<td>"CHECKED"</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>HDG 변경</td>
+<td>"HDG (180) SET"</td>
+<td>"CHECKED"</td>
+<td>"SET HDG (180)" → "CHECKED"</td>
+<td>"HDG (180) SET"</td>
+</tr>
+</tbody>
+</table>
+<h2>FMA·고도·구성</h2>
+<ul>
+<li><strong>FMA</strong>: PF가 모든 FMA 변화를 콜합니다(CAT II/III 등 별도 규정 제외). armed 모드는 색깔과 함께("G/S blue", "LOC blue"), active 모드는 색깔 없이("NAV", "ALT"). PM은 확인 후 "CHECKED".</li>
+<li><strong>고도</strong>: 허가 고도 1,000 ft 전에 PM "ONE THOUSAND TO LEVEL", PF "CHECKED".</li>
+<li><strong>Flaps</strong>: 1과 1+F 모두 "FLAPS ONE", 0은 "FLAPS ZERO". PF 지시 → PM "SPEED CHECKED"(이륙: S/F speed 이상·가속 중, 접근: VFE next 이하·감속 중) → 레버 선택, PFD의 파란 FLAPS 위치 확인 후 복명.</li>
+<li><strong>Gear</strong>: PF "GEAR UP(DOWN)" → PM 레버 선택, PFD gear 표시 확인 후 "GEAR UP(DOWN)".</li>
+</ul>
+<h2>Flight parameters (PM이 콜)</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>콜아웃</th>
+<th>기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approach</td>
+<td>"SPEED"</td>
+<td>speed target −5 kt 미만 또는 +10 kt 초과</td>
+</tr>
+<tr>
+<td></td>
+<td>"SINK RATE"</td>
+<td>강하율 1,000 ft/min 초과</td>
+</tr>
+<tr>
+<td></td>
+<td>"BANK"</td>
+<td>6° 초과</td>
+</tr>
+<tr>
+<td></td>
+<td>"PITCH"</td>
+<td>10° 초과 또는 0° 미만</td>
+</tr>
+<tr>
+<td></td>
+<td>"LOC"</td>
+<td>LOC·F-LOC·LOC B/C 편차 ½ dot 초과</td>
+</tr>
+<tr>
+<td></td>
+<td>"GLIDE"</td>
+<td>G/S·F-G/S 편차 ½ dot 초과</td>
+</tr>
+<tr>
+<td></td>
+<td>"CROSS TRACK"</td>
+<td>XTK 0.1 NM 초과</td>
+</tr>
+<tr>
+<td></td>
+<td>"COURSE"</td>
+<td>½ dot 또는 2.5°(VOR) / 5°(ADF) 초과</td>
+</tr>
+<tr>
+<td></td>
+<td>"__ FT HIGH(LOW)"</td>
+<td>altitude check point</td>
+</tr>
+<tr>
+<td>RNAV(RNP)</td>
+<td>"LAT DEV"</td>
+<td>측방 편차 ½ dot</td>
+</tr>
+<tr>
+<td></td>
+<td>"VDEV"</td>
+<td>수직 편차 −50 ft 또는 ½ dot below</td>
+</tr>
+<tr>
+<td>Landing</td>
+<td>"BANK BANK"</td>
+<td>6° 초과 (pitch는 "PITCH PITCH" auto callout에 의존)</td>
+</tr>
+<tr>
+<td>Go-around</td>
+<td>"PITCH"</td>
+<td>20° up 초과 또는 10° up 미만</td>
+</tr>
+<tr>
+<td></td>
+<td>"BANK"</td>
+<td>6° 초과</td>
+</tr>
+<tr>
+<td></td>
+<td>"SINK RATE"</td>
+<td>상승률 없음</td>
+</tr>
+</tbody>
+</table>
+<h2>조종 인계·기타</h2>
+<ul>
+<li><strong>조종 넘겨주기</strong>: PF "YOU HAVE CONTROL" → 상대 "I HAVE CONTROL" 후 PF 업무 인수.</li>
+<li><strong>조종 가져오기</strong>: PM "I HAVE CONTROL" → 상대 "YOU HAVE CONTROL" 후 PM 업무 인수.</li>
+<li><strong>Sidestick takeover</strong>: 두 사람이 동시에 사이드스틱을 조작하지 않습니다. PM이 인수할 때는 sidestick pb를 누르며 "I HAVE CONTROL".</li>
+<li><strong>ACP (Operational policy)</strong>: 헤드셋 착용·해제나 ATC 외 교신 후 송수신 스위치와 볼륨을 맞추고 "AUDIO CONTROL PANEL SET, VOLUME SET".</li>
+</ul></section><section id="tab11"><p class="tab">9. R05 변경</p><h2 class="tt">9. R05에서 바뀐 task sharing·callout</h2>
+<p>R05 신·구 대비표(26년 4월 KE 표준화소위원회) 44개 항목 중 SOP task sharing·callout과 관련된 것은 아래 6건입니다. 나머지는 DSC·PRO-ABN·LIM·PER의 기번별 effectivity 개정입니다.</p>
+<table>
+<thead>
+<tr>
+<th>대비표 #</th>
+<th>위치</th>
+<th>변경 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25, 29</td>
+<td>SOP-40 Fire test/APU start, SOP-60 Pedestal</td>
+<td>RMP 1·2 CHECK ON(/SET), STBY RAD NAV key OFF (F/O) 절차에 OZ 편입 기번 추가. HL8746은 New RMP라 별도 절차(STBY RAD NAV key 명칭 상이)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>SOP-40 Before walkaround</td>
+<td>GEAR PINS(5개)·FCD KEYS CHECK ONBOARD and STOWED (F/O). FCD keys는 HL8521·8522·KE 3대 4개, 나머지 OZ 기번 2개</td>
+</tr>
+<tr>
+<td>27</td>
+<td>SOP-40 Preliminary cockpit prep TASKSHARING</td>
+<td>AIRCRAFT ACCEPTANCE PERFORM: BOTH → <strong>CAPT만</strong> (운항절차와 일치)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>SOP-80 Engine start P&amp;C</td>
+<td>용어 변경: "ENG MASTER 1(2) lever" → <strong>"ENG 1(2) MASTER lever"</strong></td>
+</tr>
+<tr>
+<td>31</td>
+<td>SOP-90 After start TASKSHARING</td>
+<td>FLT CTL CHECK 다음에 <strong>FLIGHT INSTRUMENT CHECK (BOTH)</strong> 신설</td>
+</tr>
+<tr>
+<td>32</td>
+<td>SOP-250 Parking</td>
+<td>APU 미사용: EXT 1(2) pb CHECK AVAIL → ON (전원 1개면 EXT PWR 2, 2개면 EXT 2 먼저) / APU 사용: APU START pb CHECK AVAIL (F/O)</td>
+</tr>
+</tbody>
+</table>
+<p>Exterior walkaround 항목(#28, nose section SSA probe 유무별 사진 구분)은 담당자 변화가 없어 여기서는 다루지 않았습니다.</p>
+<p>출처: A350_FCOM_R05_20260703.pdf (PRO-NOR-SOP, PRO-NOR-SCO), A350_FCOM_R05_RevHighlights.pdf 앞 48쪽 대비표.</p></section></main><div id="jump"><button type="button" aria-label="맨 위로" title="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button><button type="button" aria-label="맨 아래로" title="맨 아래로" onclick="window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})">↓</button></div><a href="./" style="position:fixed;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;padding:10px 14px;border-radius:22px;background:#2b6fd6;color:#fff;text-decoration:none;font:600 14px system-ui">≡ 목록</a><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>

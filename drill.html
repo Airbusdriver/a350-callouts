@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A350 콜아웃 연습</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0c0f14"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="A350 조종사용 표준 콜아웃 연습 도구입니다. 비행 단계와 좌석·PF/PM 역할을 고르면 상대 콜이 차례로 나오고, 내 차례 콜은 가려져 있다가 탭하면 공개됩니다. 어두운 조종실 화면 같은 색과 카드형 대화 흐름으로 되어 있습니다. callout drill, flashcards, SOP 콜 암기 연습.">
+
+
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f7,#0c0f14);--panel:light-dark(#fff,#151a22);--line:light-dark(#d9dee5,#273040);--ink:light-dark(#121820,#e8edf3);--mute:light-dark(#5b6675,#8a97a8);--pf:light-dark(#0a7d52,#35d49a);--pm:light-dark(#0a62a8,#4fc3ff);--amb:light-dark(#b45f00,#ffb547);--hid:light-dark(#e9edf2,#1d2430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:20px 16px 8px;max-width:880px;margin:auto}
+h1{font-size:30px;line-height:1.1;margin:0 0 4px;font-weight:600}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.bar{max-width:880px;margin:auto;padding:8px 16px;display:grid;gap:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--panel);font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{min-height:40px;padding:0 14px;border:0;background:none;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--amb);color:#111;font-weight:600}
+.lbl{font-size:13px;color:var(--mute)}
+</style>
+<header>
+<h1>A350 콜아웃 연습</h1>
+<p class="sub">단계와 내 자리를 고르면, 상대 콜은 보이고 내 콜은 가려집니다. 떠올린 뒤 탭해서 확인하세요. 출처: KE A350 FCOM R05 PRO-NOR-SOP·SCO.</p>
+</header>
+<div class="bar">
+<div class="chips" id="phases" role="toolbar" aria-label="비행 단계"></div>
+<div class="row">
+<span class="lbl">좌석</span><div class="seg" id="seat"><button data-v="CAPT">CAPT</button><button data-v="FO">F/O</button></div>
+<span class="lbl">역할</span><div class="seg" id="role"><button data-v="PF">PF</button><button data-v="PM">PM</button></div>
+<span class="lbl">보기</span><div class="seg" id="mode"><button data-v="drill">연습</button><button data-v="all">전체</button></div>
+</div>
+</div>
+<style>
+main{max-width:880px;margin:auto;padding:8px 16px 140px}
+.info{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin:8px 0 12px}
+.info h2{font-size:22px;margin:0;font-weight:600}
+.info p{margin:0;color:var(--mute);font-size:14px}
+.prog{height:4px;background:var(--line);border-radius:2px;margin-bottom:16px;overflow:hidden}.prog i{display:block;height:100%;background:var(--amb);width:0;transition:width .2s}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start}
+.who{font-size:13px;font-weight:600;padding:6px 0;text-align:center;border-radius:8px;border:1px solid currentColor}
+.who.PF,.who.CAPT{color:var(--pf)}.who.PM,.who.FO{color:var(--pm)}.who.GRD,.who.BOTH{color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.card .c{font-size:13px;color:var(--mute)}
+.card .s{font-size:17px;font-weight:600;letter-spacing:.01em}
+.card.act{border-style:dashed}.card.act .s{font-weight:400;color:var(--mute);font-size:15px}
+li.me .card{border-color:var(--amb);border-width:2px}
+.mask{background:var(--hid);border-radius:8px;padding:8px 10px;color:var(--mute);font-size:15px;width:100%;border:0;text-align:start;min-height:44px}
+.judge{display:flex;gap:8px;margin-top:8px}.judge button{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:none;font-size:14px}
+.judge .ok{border-color:var(--pf);color:var(--pf)}.judge .ng{border-color:var(--amb);color:var(--amb)}
+li.r-ok .card{border-color:var(--pf)}li.r-ng .card{border-color:#e5484d}
+.foot{position:fixed;inset:auto 0 0 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.foot div{max-width:880px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.foot .score{flex:1;font-size:14px;color:var(--mute)}
+.foot button{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--amb);color:#111;font-weight:600}
+.foot button.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute);margin:16px 0 0}
+.miss{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.miss h3{margin:0 0 6px;font-size:15px}.miss p{margin:4px 0;font-size:14px}
+</style>
+<main>
+<div class="info"><h2 id="pname"></h2><p id="pmeta"></p></div>
+<div class="prog"><i id="pbar"></i></div>
+<ol id="list"></ol>
+<div id="result"></div>
+<p class="note">공부용 보조 자료입니다. FCOM 원문과 다르면 원문이 우선입니다. 같은 행에 있는 콜의 순서는 표 배치를 따랐습니다.</p>
+</main>
+<div class="foot"><div><span class="score" id="score"></span><a href="./" style="min-height:48px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none">목록</a><button class="sec" id="reset">처음부터</button><button id="next">다음 ▸</button></div></div>
+<script>
+{
+// [who, cond, say, isAction]  who: PF PM CAPT FO GRD BOTH
+const P=[
+{id:'push',n:'Pushback',k:'seat',src:'SOP-70',s:[
+['GRD','','RELEASE PARKING BRAKE'],['CAPT','해제 후 PFD memo 확인','PARKING BRAKE RELEASED'],['FO','PFD memo 확인','CHECKED'],
+['GRD','','PUSHBACK COMPLETED, SET PARKING BRAKE'],['CAPT','세팅 후 PFD memo 확인','PARKING BRAKE SET'],['FO','PFD memo 확인','CHECKED']]},
+{id:'start',n:'Engine start',k:'seat',src:'SOP-80',s:[
+['CAPT','시동 허가 후 ENG MODE selector를 가리키며','ENGINE START SELECTOR'],['CAPT','','ENG START selector → IGN START',1],['FO','selector 확인','CHECKED'],
+['CAPT','지상요원과 F/O에게','STARTING ENGINE 1 (2)'],['CAPT','ED·ENG SD의 amber cross·메시지가 사라진 뒤','ENG 1(2) MASTER lever → ON',1],['GRD','','N1 rotation 통보',1],['CAPT','','ROGER']]},
+{id:'fctl',n:'Flight control check',k:'seat',src:'SOP-90',s:[
+['CAPT','택시 전, autobrake ARM 전. 사이드스틱 full 조작(말없이)','FLIGHT CONTROL CHECK'],['FO','Elevators, F/CTL page','FULL UP, FULL DOWN, NEUTRAL'],['FO','Ailerons','FULL LEFT, FULL RIGHT, NEUTRAL'],
+['FO','','자기 사이드스틱 full 조작, 전 elevator·aileron·spoiler 확인',1],['CAPT','','bypass pin·주변 확인 → PEDAL DISC pb 누르고 rudder full L/R/neutral',1],['FO','Rudder (발로 페달 따라감)','FULL LEFT, FULL RIGHT, NEUTRAL']]},
+{id:'taxi',n:'Taxi · Before T/O',k:'seat',src:'SOP-100/110',s:[
+['CAPT','택시 준비 완료','REQUEST TAXI'],['FO','','Taxi clearance 수신, Present position 브리핑',1],['CAPT','','Taxi clearance awareness, Taxi route 브리핑',1],
+['CAPT','예상 이륙 약 3분 전','TAKEOFF SIGNAL'],['FO','','TAKEOFF SIGNAL 수행',1],
+['BOTH','RWY holding position marking 통과 전, 자기 쪽 확인','FINAL CLEAR / RUNWAY CLEAR']]},
+{id:'to',n:'Takeoff',k:'pf',src:'SOP-130',s:[
+['PF','약 25% THR 안정','STABILIZED, TAKE OFF'],['PF','FMA','MAN, FLEX __ (TOGA), SRS, RWY (or blank), AUTO THRUST BLUE'],['PM','ND에서 FMGS 위치(활주로 중심선) 확인','CHECKED'],
+['PM','80 kt 전, 각 엔진 THR rating limit 도달','THRUST SET'],['PF','','CHECKED'],['PM','100 kt','ONE HUNDRED KNOTS'],['PF','PFD 속도 크로스체크','CHECKED'],
+['PM','V1 (auto callout 모니터, 고장 시 직접)','V ONE'],['PM','VR','ROTATE'],['PM','VSI 양수, RA 증가','POSITIVE CLIMB'],['PF','','GEAR UP'],['PM','레버 UP, gear 표시 확인','GEAR UP'],
+['PF','F speed','FLAPS ONE'],['PM','F speed 이상·가속 중','SPEED CHECKED'],['PM','레버 선택, 파란 숫자 확인','FLAPS ONE'],
+['PF','S speed','FLAPS ZERO'],['PM','S speed 이상·가속 중','SPEED CHECKED'],['PM','레버 선택, 파란 숫자 확인','FLAPS ZERO']]},
+{id:'clb',n:'Climb · Descent',k:'pf',src:'SOP-140/170',s:[
+['PM','상승 10,000 ft','ONE ZERO THOUSAND'],['PM','상승 중 Transition altitude','TRANSITION, ALTIMETER RESET STANDARD'],['PF','','STANDARD RESET'],
+['CAPT','TOD 무렵 PA','CABIN CREW, PREPARE FOR LANDING'],['PM','강하 중 Transition level','TRANSITION, ALTIMETER RESET ____ inHg/hPa'],['PF','','____ inHg/hPa RESET'],
+['PM','강하 약 10,000 ft','ONE ZERO THOUSAND'],['PF','','CHECKED'],['PF','객실 통보','LANDING SIGNAL'],
+['PM','허가 고도 1,000 ft 전','ONE THOUSAND TO LEVEL'],['PF','','CHECKED']]},
+{id:'app',n:'Approach',k:'pf',src:'SOP-180',s:[
+['PF','approach phase 활성화','ACTIVATE APPROACH PHASE'],['PM','','CONFIRM?'],['PF','','CONFIRMED'],
+['PF','FLAPS 1 pseudo waypoint까지','FLAPS ONE'],['PM','VFE next 아래·감속 중','SPEED CHECKED'],['PM','레버 1, PFD 파란 숫자 확인','FLAPS ONE'],
+['PF','FLAPS 2 pseudo waypoint까지','FLAPS TWO'],['PM','VFE next 아래·감속 중','SPEED CHECKED'],['PM','레버 2 확인','FLAPS TWO'],
+['PF','Flaps 2 이후','GEAR DOWN'],['PM','레버 DOWN, LDG GEAR 표시 확인','GEAR DOWN'],
+['PF','L/G down 이후','FLAPS THREE'],['PM','VFE next 아래·감속 중','SPEED CHECKED'],['PM','레버 3 확인','FLAPS THREE'],
+['PF','Flaps 3 이후','FLAPS FULL'],['PM','VFE next 아래·감속 중','SPEED CHECKED'],['PM','레버 FULL 확인','FLAPS FULL'],
+['PM','1,000 ft HAT','ONE THOUSAND'],['PF','','STABILIZED / VMC CORRECTING / GO AROUND, FLAPS'],['PM','','CLEARED TO LAND / CONTINUE'],
+['PM','500 ft HAT','FIVE HUNDRED'],['PF','','STABILIZED / GO AROUND, FLAPS'],
+['PM','Minimum + 100 ft','ONE HUNDRED ABOVE'],['PF','','CHECKED'],['PM','Minimum','MINIMUM'],['CAPT','결심 (PF 여부와 무관)','LANDING / GO AROUND, FLAPS']]},
+{id:'ils',n:'ILS (XLS)',k:'pf',src:'SOP-180-C',s:[
+['PM','ILS 식별','_____ IDENTIFIED'],['PF','','CHECKED'],['PF','접근 허가 후 APPR pb PRESS (수동비행이면 "ARM APPROACH" 지시)','APPROACH ARM'],['PM','','CHECKED'],
+['PF','AP 1+2 ON','AP 1 & 2 ON'],['PF','LOC·G/S armed, AP 둘 다','G/S, LOC BLUE, LAND 3 DUAL, AUTOPILOT 1 AND 2'],['PM','','CHECKED'],
+['PM','LOC index 첫 움직임','LOCALIZER ALIVE'],['PF','','CHECKED'],['PF','LOC 캡처','LOC STAR'],['PM','','CHECKED'],['PF','','LOC'],['PM','','CHECKED'],
+['PM','G/S index 첫 움직임','GLIDE SLOPE ALIVE'],['PF','','CHECKED'],['PF','G/S 캡처','G/S STAR'],['PM','캡처 고도와 거리 확인','____ MILES, ____ (altitude)'],['PF','','CHECKED'],
+['PF','GA altitude 세팅 (AP OFF면 PM)','GO AROUND ALTITUDE ____ SET'],['PM','','____ CHECKED'],['PF','','G/S'],['PM','','CHECKED'],
+['PF','(autoland) 350 ft RA, FMA','LAND'],['PM','','CHECKED']]},
+{id:'rnp',n:'RNP AR · FPA',k:'pf',src:'SOP-180-C',s:[
+['PF','RNP AR: APPR pb PRESS','APPROACH ARM, APP-DES BLUE'],['PM','','CHECKED'],['PF','NAV engaged','NAV'],['PM','','CHECKED'],
+['PF','APP-DES engaged','APP-DES'],['PM','','CHECKED'],['PF','','GO-AROUND ALTITUDE OOOO SET'],['PM','','OOOO CHECKED'],
+['PF','FPA: LOC pb PRESS (LOC only·G/S OUT LP)','LOCALIZER ARM / LOC BLUE'],['PM','','CHECKED'],['PM','LOC index 첫 움직임','LOCALIZER ALIVE'],['PF','','CHECKED'],
+['PF','LOC 캡처','LOC STAR → LOC'],['PM','','CHECKED'],['PF','TRK-FPA, FPA 세팅','FPA ____ SET'],['PM','','CHECKED'],
+['PF','FDP 0.3 NM 전','FPA selector PULL',1],['PF','GA altitude 아래로 내려간 뒤 세팅','GA ALTITUDE (0000) SET'],['PM','','(0000) CHECKED']]},
+{id:'cat',n:'CAT II/III',k:'seat',src:'SOP-180-C',s:[
+['CAPT','350 ft RA, FMA','LAND'],['FO','(LAND 미표시·course 오류면 "NO LAND")','CHECKED'],
+['FO','AUTO LAND light 깜박임','NO AUTOLAND'],['CAPT','','GO-AROUND, FLAPS'],
+['FO','(DH) Minimum + 100 ft','ONE HUNDRED ABOVE'],['CAPT','','CHECKED'],['FO','(DH) Minimum','MINIMUM'],['CAPT','시정 충분 / 불충분','LANDING / GO-AROUND, FLAPS'],
+['FO','(AH) 100 ft RA, auto "ONE HUNDRED" 모니터','ALERT HEIGHT'],['CAPT','(AH) 고장 없음','LAND 3 DUAL']]},
+{id:'ldg',n:'Landing',k:'pf',src:'SOP-210',s:[
+['PM','(autoland) 40 ft RA FLARE engaged / 아니면 "NO FLARE"','FLARE'],['PM','(autoland) 접지 ROLL OUT engaged','ROLL OUT'],
+['PM','ground spoilers','SPOILERS / NO SPOILERS'],['PF','접지 후','REVERSER LEVERS REV MAX or REV IDLE',1],
+['PM','E/WD REV green','REVERSE GREEN (이상 시 NO REVERSE ENGINE __)'],['PM','autobrake FMA 모드','BTV / BTV CONTAM / BRK MED'],['PM','PFD speed trend','DECEL / NO DECEL'],
+['PM','80 kt','EIGHTY KNOTS'],['PF','80 kt','REVERSER LEVERS IDLE',1],['PM','60 kt','SIXTY KNOTS'],['PM','40 kt (미끄러운 활주로, autoland는 CAT II/III 포함)','FORTY KNOTS'],
+['PF','(autoland) roll out 끝, AP 해제','AUTO PILOT OFF'],['PF','20 kt 전 autobrake 해제, 페달 사용','MANUAL BRAKES'],['PM','DECEL light off (PF 콜 없으면 "AUTOBRAKE OFF")','CHECKED']]},
+{id:'ga',n:'Go-around',k:'pf',src:'SOP-220',s:[
+['PF','TOGA → FLX/MCT, rotation과 동시에','GO-AROUND / FLAPS'],['PM','flap 한 단계 수납','FLAPS ONE STEP'],['PF','FMA','MAN, GA SOFT / TOGA, SRS, NAV (GA TRK), A/THR BLUE'],
+['PM','VSI 양수, RA 증가','POSITIVE CLIMB'],['PF','','GEAR UP'],['PM','레버 UP 확인','GEAR UP'],
+['PF','FMA LVR CLB 깜박임','LEVER CLIMB, THRUST CLIMB, AUTO THRUST'],['PM','','CHECKED'],
+['PF','F speed','FLAPS ONE'],['PM','F speed 이상 확인','SPEED CHECKED'],['PM','레버 선택 후','FLAPS ONE'],
+['PF','S speed','FLAPS ZERO'],['PM','S speed 이상 확인','SPEED CHECKED'],['PM','레버 선택 후','FLAPS ZERO']]},
+{id:'park',n:'After landing · Parking',k:'seat',src:'SOP-230/250',s:[
+['CAPT','WHEEL SD 브레이크 온도 확인, 필요 시','BRAKE FAN ON'],
+['FO','게이트 접근','APPROACHING GATE ___, SOLID LINE (or DASHED LINE)'],['CAPT','','CHECKED'],['FO','마셜러 유도 시 (또는 표시 기종 확인)','MARSHALLER INSIGHT'],['CAPT','','CHECKED'],
+['CAPT','왼쪽 확인','LEFT CLEAR'],['FO','오른쪽 확인','RIGHT CLEAR'],['FO','accumulator pressure 확인','BRAKE PRESSURE NORMAL'],['CAPT','','CHECKED'],
+['FO','필요할 때마다','SPEED ___'],['CAPT','','CHECKED'],['FO','색 표시기 녹색 → 호박색','AMBER'],['CAPT','','CHECKED'],['FO','','APPROACHING TO STOP POSITION'],['CAPT','','CHECKED'],
+['FO','정지 위치','STOP'],['CAPT','PARK BRK ON, slats/flaps display 확인','PARKING BRAKE SET'],['FO','PARK BRK 표시 확인','CHECKED']]},
+{id:'sco',n:'SCO · AP 모드 변경',k:'pf',src:'PRO-NOR-SCO',s:[
+['PF','Selected → Managed SPD','MANAGE SPD'],['PM','','CHECKED'],['PF','Managed → Selected SPD','PULL SPD (250)'],['PM','','CHECKED'],['PF','Selected SPD 변경','SPD (200) SET'],['PM','','CHECKED'],
+['PF','ALT(CRZ) → DES','(FL150) SET'],['PM','','(FL 150) CHECKED'],['PF','','ALT MANAGE'],['PF','FMA','THR DES(IDLE), DES, ALT BLUE'],['PM','','CHECKED'],
+['PF','DES → OPEN DES','ALT PULL'],['PF','FMA','THR IDLE, OPEN DES, ALT BLUE'],['PM','','CHECKED'],
+['PF','CLB 중 고도 변경','FL (310) SET'],['PM','','FL (310) CHECKED'],
+['PF','NAV → HDG (mode reversion)','PULL HDG (220)'],['PF','FMA','SPEED, V/S, HDG'],['PM','','CHECKED'],['PF','HDG → NAV','MANAGE NAV → NAV'],['PM','','CHECKED'],['PF','HDG 변경','HDG (180) SET'],['PM','','CHECKED']]},
+{id:'scom',n:'SCO · 수동비행',k:'pf',src:'PRO-NOR-SCO',s:[
+['PF','속도 변경 지시','SET SPD (200)'],['PM','','SPD (200) SET'],['PF','','CHECKED'],
+['PF','고도 세팅 지시','SET (7000)'],['PM','','(7000) SET'],['PF','','(7000) CHECKED'],['PF','','ALT MANAGE'],['PM','','ALT MANAGE'],['PF','FMA','THR CLB, CLB, ALT BLUE'],['PM','','CHECKED'],
+['PF','OPEN CLB 지시','ALT PULL'],['PM','','ALT PULL'],['PF','FMA','THR CLB, OPEN CLB, ALT BLUE'],['PM','','CHECKED'],
+['PF','HDG 지시','PULL HDG (180)'],['PM','','PULL HDG (180)'],['PF','FMA','THR CLB, OPEN CLB, HDG'],['PM','','CHECKED'],
+['PF','HDG 변경 지시','SET HDG (180)'],['PM','','HDG (180) SET'],['PF','','CHECKED'],
+['PF','조종 넘겨주기','YOU HAVE CONTROL'],['PM','받는 쪽','I HAVE CONTROL']]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let st={p:'to',seat:'FO',role:'PF',mode:'drill'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('drill')||'{}'))}catch(e){}
+let pos=0,res=[];
+const lab={PF:'PF',PM:'PM',CAPT:'CAPT',FO:'F/O',GRD:'지상',BOTH:'둘 다'};
+const ph=()=>P.find(x=>x.id===st.p)||P[0];
+const mine=(w,k)=>w==='BOTH'||(k==='seat'?w===st.seat:(w===st.role||(w==='CAPT'&&st.seat==='CAPT')));
+function save(){try{localStorage.setItem('drill',JSON.stringify(st))}catch(e){}}
+function seg(id,v){for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===v)}
+function start(){pos=0;res=[];render()}
+function render(){
+const p=ph(),all=st.mode==='all';
+$('phases').innerHTML=P.map(x=>`<button data-id="${x.id}" aria-pressed="${x.id===p.id}">${esc(x.n)}</button>`).join('');
+seg('seat',st.seat);seg('role',st.role);seg('mode',st.mode);
+$('role').style.opacity=p.k==='seat'?.4:1;
+$('pname').textContent=p.n;
+$('pmeta').textContent=`${p.src} · ${p.k==='seat'?'CAPT / F/O 구분':'PF / PM 구분'} · ${p.s.length}단계`;
+const n=all?p.s.length:pos+1;
+$('list').innerHTML=p.s.slice(0,Math.min(n,p.s.length)).map((x,i)=>{
+const[w,c,s,a]=x,me=mine(w,p.k)&&!all,r=res[i];
+const shown=!me||r!==undefined;
+const body=shown?`<div class="s">${a?'':'“'}${esc(s)}${a?'':'”'}</div>`:`<button class="mask" data-i="${i}">${a?'내 동작은?':'내 콜은?'} — 탭해서 확인</button>`;
+const jd=me&&r===null?`<div class="judge"><button class="ok" data-j="1" data-i="${i}">맞았음</button><button class="ng" data-j="0" data-i="${i}">틀렸음</button></div>`:'';
+return `<li class="${mine(w,p.k)?'me':''} ${r===true?'r-ok':r===false?'r-ng':''}"><span class="who ${w}">${lab[w]}</span><div class="card ${a?'act':''}">${c?`<div class="c">${esc(c)}</div>`:''}${body}${jd}</div></li>`}).join('');
+const done=all||pos>=p.s.length-1;
+$('pbar').style.width=(all?100:Math.round((pos+1)/p.s.length*100))+'%';
+const mineIdx=p.s.map((x,i)=>mine(x[0],p.k)?i:-1).filter(i=>i>=0);
+const ok=res.filter(v=>v===true).length,ng=res.filter(v=>v===false).length;
+$('score').textContent=all?`내 차례 ${mineIdx.length}개 (강조 테두리)`:`맞음 ${ok} · 틀림 ${ng} · 내 차례 ${mineIdx.length}개 중`;
+const pending=res[pos]===null||(mine(p.s[pos][0],p.k)&&res[pos]===undefined);
+$('next').disabled=all||done||pending;$('next').style.opacity=$('next').disabled?.45:1;
+$('next').textContent=pending&&!all?'먼저 확인하세요':'다음 ▸';
+$('result').innerHTML=!all&&done&&!pending&&mineIdx.length?`<div class="miss"><h3>결과: ${ok}/${mineIdx.length}</h3>${p.s.map((x,i)=>res[i]===false?`<p>${esc(x[1]||'')} → <b>${esc(x[2])}</b></p>`:'').join('')||'<p>모두 맞았습니다.</p>'}</div>`:'';
+const last=$('list').lastElementChild;if(last&&!all)last.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+$('phases').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.p=b.dataset.id;save();start()});
+for(const id of['seat','role','mode'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[id]=b.dataset.v;save();start()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+if(b.classList.contains('mask'))res[i]=null;else if(b.dataset.j)res[i]=b.dataset.j==='1';render()});
+$('next').addEventListener('click',()=>{if(pos<ph().s.length-1){pos++;render()}});
+$('reset').addEventListener('click',start);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+if(e.key===' '||e.key==='ArrowRight'){e.preventDefault();const p=ph();if(mine(p.s[pos][0],p.k)&&res[pos]===undefined){res[pos]=null;render()}else if(!$('next').disabled)$('next').click()}
+else if(e.key==='1'&&res[pos]===null){res[pos]=true;render()}else if(e.key==='2'&&res[pos]===null){res[pos]=false;render()}});
+start();
+}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body>
+</html>
